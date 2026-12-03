@@ -1,0 +1,33 @@
+ROSakhi — FLIPHTML5 FREE MINISITE COPY
+
+Site title
+RoSakhi — Interactive Road Safety Learning Hub
+
+Hero heading
+Learn road safety. Choose safety every day.
+
+Subtitle
+Your companion for safe journeys, every day, every time.
+
+Introduction text
+Meet RoSakhi and learn how small, safe choices can protect you and others. Read the original 40-page handbook, explore all 12 lessons, try the picture challenge and test your road-safety knowledge.
+
+Recommended component order
+1. Title / hero image: use `assets/cover-01.jpg` from this package.
+2. Text: use the title and introduction above.
+3. Button: “Read the RoSakhi Handbook” → Open Link → https://online.fliphtml5.com/wbtfzw/cqcv/
+4. Book component: select the existing RoSakhi publication from your FlipHTML5 publications.
+5. Text heading: “Explore the 12 lessons”.
+6. Short list: Introduction to Road Safety; Pedestrian Safety; The 4 Es of Road Safety; Cycling Safety; Two-Wheeler Safety; School Bus Safety; Crashes, Physics, Injuries and Protection; Public Transport; Blind Spots; Good Samaritan; Traffic Signs; Road & Lane Markings.
+7. Button: “Play Interactive Quizzes & Challenges” → Open Link → [PASTE YOUR PUBLISHED HUB URL HERE]
+8. Text: “Read the handbook first, then open the interactive activities. Progress is saved only in this browser on this device.”
+9. Footer text: “Stop. Look. Think. Choose Safety.”
+
+Video component (optional)
+You may add a Video component if the Minisite Editor allows it on your account. Suggested resources:
+- Official Ministry of Road Transport & Highways Road Safety YouTube channel: https://www.youtube.com/@ministryofroadtransporthig2611
+- IndianOil Road Safety Film — Be Vigilant: https://www.youtube.com/watch?v=shBw2_fFRiw
+Please preview videos for age suitability and relevance before showing them to students.
+
+Important Free-plan implementation note
+The standalone hub in the ZIP contains the interactive self-check quizzes. Link to it using the Minisite button. Do not expect the Book component to inject custom quiz code inside the original flipbook pages.
