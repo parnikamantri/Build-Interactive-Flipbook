@@ -1,62 +1,2040 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b4d86">
-<meta name="description" content="RoSakhi interactive road-safety learning hub based on the ARAI and SRF Student Road Safety Handbook.">
-<title>RoSakhi | Interactive Road Safety Learning Hub</title>
-<style>
-:root{--navy:#123d68;--blue:#1469a7;--sky:#e8f4fb;--orange:#f18b32;--green:#208454;--ink:#20344a;--muted:#5e7184;--paper:#fff;--line:#dbe6ee;--soft:#f5f9fc;--red:#bd3542;--shadow:0 14px 34px rgba(15,55,88,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f4f8fb;color:var(--ink);line-height:1.55}a{color:var(--blue)}button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}.brand{font-weight:900;letter-spacing:.02em;color:var(--navy);text-decoration:none;font-size:1.15rem}.brand span{color:var(--orange)}nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}nav a{text-decoration:none;font-size:.9rem;font-weight:700;color:#486178}.hero{background:linear-gradient(135deg,#e6f4fb 0%,#fff 56%,#fff1e4 100%);padding:42px 0 36px;border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{font-weight:800;color:var(--green);letter-spacing:.11em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.05;color:var(--navy);margin:10px 0 14px;letter-spacing:-.04em}.hero p{font-size:1.08rem;color:#435c72;max-width:620px}.hero-art{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(24,59,87,.14));border-radius:18px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 5px 12px rgba(20,105,167,.17)}.btn.secondary{background:#fff;color:var(--navy);border:1px solid #b8d0e0;box-shadow:none}.btn.orange{background:var(--orange)}.btn.small{padding:9px 14px;font-size:.9rem}.notice{font-size:.84rem;color:#667b8f;margin-top:12px}.section{padding:44px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section h2{font-size:clamp(1.5rem,3vw,2.15rem);color:var(--navy);margin:0;letter-spacing:-.025em}.section-sub{color:var(--muted);max-width:650px;margin:6px 0 0}.book-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.book-panel h3{margin:0 0 4px;color:var(--navy)}.book-panel p{margin:0;color:var(--muted)}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.lesson{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px rgba(18,61,104,.05);display:flex;flex-direction:column;min-height:275px}.lesson-num{width:38px;height:38px;display:grid;place-items:center;background:var(--sky);border-radius:12px;color:var(--blue);font-weight:900}.lesson h3{margin:13px 0 6px;font-size:1.12rem;color:var(--navy);line-height:1.25}.pages{font-size:.78rem;color:var(--green);font-weight:800}.lesson p{margin:10px 0;color:var(--muted);font-size:.92rem}.activity{background:#f7fafc;border-left:3px solid var(--orange);padding:9px 11px;border-radius:0 9px 9px 0;font-size:.86rem;margin:4px 0 14px}.lesson .btn{margin-top:auto;align-self:flex-start}.quiz-panel{margin-top:12px;background:#f3f8fc;border:1px solid #d4e4ef;border-radius:16px;padding:18px}.quiz-top{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-size:.87rem}.quiz-top strong{color:var(--navy)}.qtext{font-size:1.1rem;font-weight:850;color:var(--navy);margin:14px 0}.options{display:grid;gap:9px}.opt{width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:white;border:1px solid #cbdbe7;color:var(--ink);font-weight:650}.opt:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #f5b45c;outline-offset:3px}.opt.selected{border-color:var(--blue);background:#e8f4fc}.opt.correct{border-color:var(--green);background:#eaf7f0}.opt.wrong{border-color:var(--red);background:#fff0f1}.feedback{padding:12px 14px;border-radius:12px;margin-top:12px;font-size:.92rem}.feedback.good{background:#e9f6ef;color:#17613d}.feedback.bad{background:#fff1f1;color:#8a2630}.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.quiz-controls .btn{box-shadow:none}.hidden{display:none!important}.progress-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.progressbar{height:8px;background:#e8eef3;border-radius:99px;overflow:hidden;min-width:160px;flex:1}.progressbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#5dbb83);transition:width .3s}.challenge{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.challenge-img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.spot-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.spot-opt{display:flex;gap:10px;align-items:flex-start;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.spot-opt input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px}.reveal{background:#edf7f1;border:1px solid #cce8d7;padding:15px;border-radius:14px;margin-top:16px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.video-card h3{margin:0 0 8px;color:var(--navy)}.video-card p{margin:0 0 14px;color:var(--muted)}.footer{background:#123d68;color:#e8f2f8;padding:30px 0;font-size:.9rem}.footer a{color:#fff}.smallprint{font-size:.8rem;color:#d2e2ef}.pill{display:inline-block;background:#e8f5ed;color:#1c754a;border-radius:99px;font-size:.76rem;padding:5px 10px;font-weight:850}.modal{position:fixed;inset:0;z-index:50;background:rgba(9,29,48,.62);display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-card{width:min(680px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.25)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{border:0;background:#edf3f7;color:var(--navy);border-radius:50%;width:38px;height:38px;font-size:1.3rem}.result-score{font-size:2.8rem;font-weight:950;color:var(--green);line-height:1.1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{max-height:280px;max-width:440px;margin:auto}.lesson-grid{grid-template-columns:repeat(2,1fr)}nav{gap:8px}.topbar-in{align-items:flex-start;padding-top:12px;padding-bottom:12px}.book-panel{grid-template-columns:1fr}.spot-list,.video-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{padding:0 14px}.topbar{position:static}.topbar-in{display:block}.brand{display:block;margin-bottom:8px}nav{justify-content:flex-start}.hero{padding:28px 0}.section{padding:32px 0}.lesson-grid{grid-template-columns:1fr}.lesson{min-height:auto}.section-head{display:block}.actions .btn{width:100%}.book-panel{padding:18px}.modal-card{padding:18px}.hero-art{max-height:220px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d68">
+  <meta name="description" content="RoSakhi Interactive Road Safety Flipbook & Learning Hub based on the 40-page ARAI and Safety Research Foundation Student Road Safety Handbook (2026).">
+  <title>RoSakhi | Interactive Road Safety Flipbook &amp; Learning Hub</title>
+  <style>
+    :root {
+      --navy: #123d68;
+      --blue: #1469a7;
+      --sky: #e8f4fb;
+      --orange: #f18b32;
+      --green: #1e8252;
+      --ink: #1f3347;
+      --muted: #5a6f82;
+      --paper: #ffffff;
+      --line: #d8e5ef;
+      --soft: #f4f8fb;
+      --red: #c23340;
+      --amber: #d98218;
+      --shadow: 0 14px 34px rgba(15, 55, 88, 0.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--blue); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+    .brand span { color: var(--orange); }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+    nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #425c74;
+      padding: 6px 2px;
+    }
+    nav a:hover { color: var(--blue); }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(20, 105, 167, 0.16);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #b8d0e0;
+      box-shadow: none;
+    }
+    .btn.orange { background: var(--orange); box-shadow: 0 5px 12px rgba(241, 139, 50, 0.22); }
+    .btn.green { background: var(--green); box-shadow: 0 5px 12px rgba(30, 130, 82, 0.18); }
+    .btn.small { padding: 8px 14px; font-size: 0.88rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .pill {
+      display: inline-block;
+      background: #e8f5ed;
+      color: #196d44;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      font-weight: 800;
+    }
+    .pill.blue { background: var(--sky); color: var(--blue); }
+    .pill.orange { background: #fff1e2; color: #b55a0a; }
+    .opt:focus-visible, .btn:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible, .tab-btn:focus-visible, .hotspot-pin:focus-visible {
+      outline: 3px solid #f5b45c;
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #e6f4fb 0%, #ffffff 55%, #fff2e5 100%);
+      padding: 40px 0 34px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.6vw, 3.35rem);
+      line-height: 1.07;
+      color: var(--navy);
+      margin: 10px 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .hero p { font-size: 1.06rem; color: #435c72; max-width: 630px; }
+    .hero-art {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 22px rgba(24, 59, 87, 0.14));
+      border-radius: 18px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .notice { font-size: 0.84rem; color: #5f7589; margin-top: 12px; }
+
+    /* Meet RoSakhi strip */
+    .mascot-strip {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(18, 61, 104, 0.05);
+    }
+    .mascot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mascot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid #c9dbe8;
+      background: #f8fbfd;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .mascot-detail {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f0f7fc;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    /* Sections */
+    .section { padding: 44px 0; scroll-margin-top: 74px; }
+    .section.alt { background: #edf4f8; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section h2 {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .section-sub { color: var(--muted); max-width: 680px; margin: 6px 0 0; }
+
+    /* Flipbook Panel */
+    .flipbook-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chap-btn {
+      border: 1px solid #c9dbe8;
+      background: #f7fafd;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .chap-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .flipbook-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #f3f8fc;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .flip-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 560px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #102a43;
+    }
+    .flip-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* Progress & Lessons */
+    .progress-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .progressbar {
+      height: 10px;
+      background: #e4ecf2;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 180px;
+      flex: 1;
+    }
+    .progressbar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), #52b87e);
+      transition: width 0.3s ease;
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .lesson {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 5px 18px rgba(18, 61, 104, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lesson-num {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--sky);
+      border-radius: 12px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+    .pages { font-size: 0.78rem; color: var(--green); font-weight: 800; }
+    .lesson h3 { margin: 12px 0 6px; font-size: 1.08rem; color: var(--navy); line-height: 1.28; }
+    .lesson p { margin: 6px 0 10px; color: var(--muted); font-size: 0.9rem; }
+    .activity-note {
+      background: #f7fafc;
+      border-left: 3px solid var(--orange);
+      padding: 8px 10px;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.84rem;
+      margin: 4px 0 14px;
+    }
+    .lesson-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Interactive Activities Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      border: 1px solid #c3d6e4;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hidden { display: none !important; }
+
+    /* Page 36 Hotspot Activity */
+    .hotspot-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .hotspot-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      background: #eaf1f6;
+      user-select: none;
+    }
+    .hotspot-stage img { width: 100%; height: auto; display: block; cursor: crosshair; }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .hotspot-pin.hint {
+      background: rgba(241, 139, 50, 0.92);
+      color: #fff;
+      animation: pulse 1.8s infinite;
+    }
+    .hotspot-pin.found {
+      background: var(--green);
+      color: #fff;
+      animation: none;
+    }
+    .hotspot-pin.unfound-hidden { opacity: 0; pointer-events: none; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(241, 139, 50, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(241, 139, 50, 0); }
+    }
+    .spot-cards { display: grid; gap: 9px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+    .spot-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8fbfd;
+      font-size: 0.88rem;
+    }
+    .spot-item.found { background: #ebf8f0; border-color: #9dd4b5; }
+    .q3-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f4f9fc;
+      border: 1px solid var(--line);
+    }
+    .q3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 12px 0; }
+    .check-card {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .check-card input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--blue); }
+
+    /* Cycling / Blind Spot / Signs Interactive Labs */
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .svg-box {
+      background: #f7fbfe;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .gear-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gear-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #c9dbe8;
+      background: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .gear-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .gear-btn.done { background: #e8f6ee; border-color: #82cca2; color: #165d3a; }
+    .feedback { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.91rem; }
+    .feedback.good { background: #e9f6ef; color: #17613d; border: 1px solid #b8e2ca; }
+    .feedback.bad { background: #fff1f1; color: #8a2630; border: 1px solid #f0b8be; }
+    .feedback.info { background: #eef6fc; color: var(--navy); border: 1px solid #c6dfef; }
+
+    /* Physics demo */
+    .physics-track {
+      position: relative;
+      height: 110px;
+      background: #e6eef4;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+    .car-body {
+      width: 110px;
+      height: 54px;
+      background: var(--blue);
+      border-radius: 14px 22px 10px 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .passenger-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid #fff;
+      position: absolute;
+      left: 55px;
+      transition: transform 0.65s ease;
+    }
+    .wall-stop {
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      bottom: 16px;
+      width: 14px;
+      background: repeating-linear-gradient(45deg, #c23340, #c23340 6px, #fff 6px, #fff 12px);
+      border-radius: 4px;
+    }
+
+    /* Signs quiz */
+    .signs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sign-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: #fafcfe;
+    }
+    .sign-card svg { width: 72px; height: 72px; margin: 0 auto 8px; display: block; }
+    .sign-opts { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+    /* Videos */
+    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .video-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card h3 { margin: 10px 0 6px; color: var(--navy); font-size: 1.05rem; }
+    .video-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+    .video-card .btn { margin-top: auto; align-self: flex-start; }
+
+    /* Certificate & QR */
+    .share-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    .cert-box {
+      border: 3px double var(--navy);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f8fd 100%);
+      text-align: center;
+    }
+    .cert-box h3 { margin: 6px 0; color: var(--navy); font-size: 1.4rem; }
+    .cert-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      border-bottom: 2px dashed #b9cfe0;
+      display: inline-block;
+      min-width: 220px;
+      padding: 2px 12px;
+      margin: 6px 0;
+    }
+    .field-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .field-row input {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfd2e0;
+    }
+    .qr-preview {
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+
+    /* Quiz Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 29, 48, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.show { display: flex; }
+    .modal-card {
+      width: min(700px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .close {
+      border: 0;
+      background: #edf3f7;
+      color: var(--navy);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    .qtext { font-size: 1.08rem; font-weight: 800; color: var(--navy); margin: 14px 0; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #cbdbe7;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .opt.selected { border-color: var(--blue); background: #e8f4fc; }
+    .opt.correct { border-color: var(--green); background: #eaf7f0; }
+    .opt.wrong { border-color: var(--red); background: #fff0f1; }
+    .quiz-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .result-score { font-size: 2.8rem; font-weight: 900; color: var(--green); line-height: 1.1; }
+
+    /* Footer */
+    .footer { background: #123d68; color: #e8f2f8; padding: 30px 0; font-size: 0.9rem; }
+    .footer a { color: #fff; }
+    .smallprint { font-size: 0.82rem; color: #d2e2ef; }
+
+    /* Print mode for Certificate */
+    @media print {
+      body * { visibility: hidden; }
+      #certPrintArea, #certPrintArea * { visibility: visible; }
+      #certPrintArea { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .hotspot-layout, .lab-grid, .share-grid { grid-template-columns: 1fr; }
+      .lesson-grid, .signs-grid { grid-template-columns: repeat(2, 1fr); }
+      .video-grid, .q3-grid { grid-template-columns: 1fr; }
+      .flip-frame-wrap { height: 440px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 14px; }
+      .topbar { position: static; }
+      .topbar-in { display: block; padding: 10px 0; }
+      .brand { display: block; margin-bottom: 6px; }
+      nav { justify-content: flex-start; gap: 12px; }
+      .lesson-grid, .signs-grid, .gear-list { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+      .flip-frame-wrap { height: 360px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="#top">RO<span>SA</span>KHI</a><nav aria-label="Main navigation"><a href="#book">Handbook</a><a href="#lessons">Lessons</a><a href="#challenge">Picture Challenge</a><a href="#videos">Videos</a></nav></div></header>
-<main id="top">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Your companion for safer journeys</div><h1>Learn road safety.<br>Choose safety every day.</h1><p>Welcome to the RoSakhi Interactive Learning Hub. Explore all 12 lessons, test what you know and practise making safer choices on the road.</p><div class="actions"><a class="btn" href="#lessons">Start Learning <span aria-hidden="true">→</span></a><a class="btn secondary" href="https://online.fliphtml5.com/wbtfzw/cqcv/" target="_blank" rel="noopener">Open the Handbook ↗</a></div><div class="notice">A companion learning resource based on the ARAI and Safety Research Foundation RoSakhi Student Road Safety Handbook (2026).</div></div><img class="hero-art" src="assets/cover-01.jpg" alt="RoSakhi handbook cover showing the road-safety mascot wearing a helmet and reflective clothing"></div></section>
-<section class="section" id="book"><div class="wrap"><div class="section-head"><div><h2>Read the original handbook</h2><p class="section-sub">Keep the original 40-page RoSakhi publication open while you explore the activities here.</p></div><span class="pill">Original publication</span></div><div class="book-panel"><div><h3>RoSakhi – Student Road Safety Handbook</h3><p>ARAI &amp; Safety Research Foundation · 2026 · 12 lessons</p></div><a class="btn" href="https://online.fliphtml5.com/wbtfzw/cqcv/" target="_blank" rel="noopener">Read the flipbook ↗</a></div></div></section>
-<section class="section" id="lessons" style="background:#edf4f8"><div class="wrap"><div class="section-head"><div><h2>Explore the 12 lessons</h2><p class="section-sub">Each lesson has a short learning focus and a three-question knowledge check. Select a lesson to begin.</p></div></div><div class="progress-wrap"><div><strong id="completedText">0 of 12 lesson checks completed</strong><div class="smallprint" style="color:#6a7d8e">Progress is saved only in this browser on this device. No names or personal details are collected.</div></div><div class="progressbar" role="progressbar" aria-label="Lesson completion" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressbar"><span id="progressFill"></span></div></div><div class="lesson-grid" id="lessonGrid"></div></div></section>
-<section class="section" id="challenge"><div class="wrap"><div class="section-head"><div><h2>RoSakhi’s picture challenge</h2><p class="section-sub">This is the original “Spot the Unsafe Acts!” activity from page 36 of the handbook. Look carefully, select what you notice, and check your observations.</p></div><span class="pill">Page 36</span></div><div class="challenge"><img class="challenge-img" src="assets/spot-unsafe-acts-36.jpg" alt="Page 36 illustration: a busy school road showing vehicles, pedestrians, a cyclist, traffic signs and a zebra crossing"><h3>Which unsafe acts or road-safety issues can you identify?</h3><div class="spot-list" id="spotList"></div><button class="btn" id="checkSpot">Check my observations</button><button class="btn secondary" id="resetSpot">Try again</button><div id="spotFeedback" class="reveal hidden" aria-live="polite"></div></div></div></section>
-<section class="section" id="videos" style="background:#edf4f8"><div class="wrap"><div class="section-head"><div><h2>Watch and learn</h2><p class="section-sub">These are supplementary road-safety resources, not replacements for the handbook. Please preview videos before showing them to students.</p></div></div><div class="video-grid" id="videoGrid"></div></div></section>
-<section class="section"><div class="wrap"><div class="challenge"><span class="pill">Final challenge</span><h2 style="margin:12px 0 8px">Ready to become a Road Safety Champion?</h2><p class="section-sub">Take a mixed 12-question challenge with one question from each lesson. Review your answers and score at the end.</p><div class="actions"><button class="btn orange" id="finalQuiz">Take the Final Challenge</button><a class="btn secondary" href="https://online.fliphtml5.com/wbtfzw/cqcv/" target="_blank" rel="noopener">Revisit the Handbook ↗</a></div></div></div></section>
-</main>
-<footer class="footer"><div class="wrap"><strong>RoSakhi – Your companion for safe journeys.</strong><p class="smallprint">Supplementary learning material prepared from the RoSakhi Student Road Safety Handbook, published by ARAI and Safety Research Foundation (2026). The original handbook remains the source of lesson content. All original publication rights and permissions remain with the rights holders. This learning hub does not replace official laws, standards or adult supervision.</p><p class="smallprint">Emergency reminder from the handbook: call 112 for emergency help, alert a trusted adult, and do not move an injured person unless there is immediate danger.</p></div></footer>
-<div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal-card"><div class="modal-head"><div><span class="pill" id="quizBadge">Lesson check</span><h2 id="quizTitle" style="margin:8px 0 0;color:var(--navy)">Knowledge check</h2></div><button class="close" id="closeQuiz" aria-label="Close quiz">×</button></div><div id="quizBody"></div></div></div>
-<script>
-const LESSONS = [{"n": 1, "title": "Introduction to Road Safety", "pages": "6–8", "focus": "Why road safety matters to children, why children can be difficult for drivers to see, and how road safety is a shared system.", "activity": "Think about visibility, speed and how vehicles, people, roads, signs and the environment work together.", "questions": [{"q": "Why may children be harder for drivers to see?", "opts": ["Children are shorter and may be hidden behind parked cars or buses", "Children always walk slowly", "Children wear bright clothes", "Children are taller than vehicles"], "a": 0, "why": "The handbook explains that children are shorter and can be hidden behind parked cars, buses and other vehicles."}, {"q": "Why can judging a vehicle’s speed be difficult for children?", "opts": ["Vehicles do not make noise", "Children are still learning to judge speed and distance", "Roads are always empty", "Traffic signs change colour"], "a": 1, "why": "The handbook says children are still learning to judge how fast a vehicle is moving and how far away it is."}, {"q": "Which group best describes the shared road-safety system in the handbook?", "opts": ["Only drivers and vehicles", "Vehicles, drivers and passengers, environment, animals, pedestrians, road infrastructure, signs and markings, and roadside vegetation", "Only traffic police and road signs", "Only pedestrians and cyclists"], "a": 1, "why": "The shared-system diagram on page 8 includes vehicles; drivers and passengers; environment; animals; pedestrians; road infrastructure; road signs and markings; and roadside vegetation."}]}, {"n": 2, "title": "Pedestrian Safety", "pages": "9–12", "focus": "Safe crossing, pedestrian facilities, traffic signals, and walking safely when there is no pavement.", "activity": "Choose the safe action in a crossing situation; remember to look right, left, right.", "questions": [{"q": "The pedestrian signal is red, but the road looks clear. What should you do?", "opts": ["Run across quickly", "Wait for the green pedestrian signal", "Follow a friend who crosses", "Cross between parked vehicles"], "a": 1, "why": "Arati waits for the green signal because a vehicle can arrive suddenly, even when one is not visible."}, {"q": "In which order should you look before crossing, as taught in the handbook?", "opts": ["Left, left, right", "Straight ahead only", "Right, left, right", "Look only at the signal"], "a": 2, "why": "The pedestrian-safety guidance says: look right, left, right."}, {"q": "If there is no pavement, which side should you walk on?", "opts": ["The right-hand side, facing oncoming traffic", "The middle of the road", "The left-hand side with your back to traffic", "Anywhere between parked vehicles"], "a": 0, "why": "The handbook says that where there is no pavement, walk on the right-hand side facing oncoming traffic."}]}, {"n": 3, "title": "The 4 Es of Road Safety", "pages": "13", "focus": "Education, Engineering, Enforcement and Emergency Care, and how they work together to make roads safer.", "activity": "Match each E to its example: learn safe habits, improve roads, apply rules, or provide help after a crash.", "questions": [{"q": "Which E includes road-safety lessons and awareness campaigns?", "opts": ["Engineering", "Education", "Enforcement", "Emergency Care"], "a": 1, "why": "Education helps people learn safe habits through lessons, school activities and awareness campaigns."}, {"q": "Designing safer crossings, junctions, signs and lighting is which E?", "opts": ["Engineering", "Education", "Emergency Care", "Enforcement"], "a": 0, "why": "Engineering focuses on making roads and vehicles safer through design and improvements."}, {"q": "According to the handbook, what should someone do when emergency help is needed after a crash?", "opts": ["Crowd around the injured person", "Move the injured person immediately", "Call 112, share the exact location and keep the road clear", "Leave without telling anyone"], "a": 2, "why": "The Emergency Care section says to call 112, share the exact location and keep the road clear."}]}, {"n": 4, "title": "Cycling Safety", "pages": "14–18", "focus": "Cycling safety gear, ABCC maintenance checks, hand signals and safe riding choices.", "activity": "Practise naming the six hand signals and remembering Air, Brake, Chain, Clean before a ride.", "questions": [{"q": "What does ABCC stand for in the cycle-maintenance check?", "opts": ["Air, Brake, Chain, Clean", "Alert, Bell, Control, Care", "Air, Balance, Corner, Chain", "Brake, Bell, Cycle, Clean"], "a": 0, "why": "The handbook's ABCC check is Air, Brake, Chain and Clean."}, {"q": "How do you signal a left turn while cycling, as shown in the handbook?", "opts": ["Raise the right arm upward", "Point down at the road", "Stretch the left arm straight out to the left", "Wave both arms"], "a": 2, "why": "The left-turn signal is the left arm stretched straight out to the left."}, {"q": "What should you do before turning on a road while cycling?", "opts": ["Turn without looking", "Use hand signals", "Shout loudly", "Speed up"], "a": 1, "why": "The handbook says to use hand signals to show drivers where you are going."}]}, {"n": 5, "title": "Two-Wheeler Safety", "pages": "19–21", "focus": "Protective gear, safe riding behaviour, helmets for riders and pillion passengers, and child safety.", "activity": "Compare helmet types and identify risky behaviours such as triple riding, phone use and loose helmet straps.", "questions": [{"q": "Who should wear a helmet on a two-wheeler?", "opts": ["Only the rider", "Only adults", "Both the rider and the pillion passenger", "No one on a short trip"], "a": 2, "why": "The handbook states that both rider and pillion must wear a proper helmet."}, {"q": "What should you do with a helmet’s chin strap?", "opts": ["Leave it loose", "Fasten it securely", "Remove it for comfort", "Tie it to the mirror"], "a": 1, "why": "The handbook's helmet guidance says the chin strap should be fastened securely."}, {"q": "Which behaviour is listed as dangerous?", "opts": ["Keeping a safe distance", "Checking mirrors", "Following speed limits", "Triple riding"], "a": 3, "why": "Triple riding appears in the handbook's list of dangerous behaviours to avoid."}]}, {"n": 6, "title": "School Bus Safety", "pages": "22–23", "focus": "The C.A.R.E.F.U.L. rules for boarding, riding and getting off a school bus safely.", "activity": "Recall the C.A.R.E.F.U.L. reminders and decide how to respond when a friend leans out of a moving bus.", "questions": [{"q": "How should students climb into a school bus?", "opts": ["In a queue, without pushing or running", "By racing to the door", "Through the window", "While the bus is moving"], "a": 0, "why": "The first C in C.A.R.E.F.U.L. means climb in a queue—no pushing or running."}, {"q": "From which side should students enter and exit, according to the handbook?", "opts": ["The road side", "The footpath side only", "Either side, depending on traffic", "The side closest to another vehicle"], "a": 1, "why": "The E in C.A.R.E.F.U.L. says to enter and exit from the footpath side only."}, {"q": "What should you never do when getting off a school bus?", "opts": ["Wait patiently", "Use the footpath side", "Cross in front of the bus", "Look both ways before crossing"], "a": 2, "why": "The U in C.A.R.E.F.U.L. says never cross in front of the bus."}]}, {"n": 7, "title": "Crashes, Physics, Injuries and Protection", "pages": "24–28", "focus": "Inertia, speed, seat belts, airbags, child restraint systems, and active and passive vehicle safety.", "activity": "Compare active features that help prevent crashes with passive features that protect occupants during a crash.", "questions": [{"q": "Why does your body move forward when a vehicle stops suddenly?", "opts": ["Because of inertia", "Because the seat moves forward", "Because the road is sloped", "Because the airbag pulls you"], "a": 0, "why": "The handbook explains that due to inertia, the body continues moving forward when a vehicle stops suddenly."}, {"q": "Where should the shoulder part of a 3-point seat belt go?", "opts": ["Across the neck only", "Across the shoulder and chest", "Behind the back", "Under the arm"], "a": 1, "why": "The 3-point belt shown in the handbook goes across the shoulder, chest and waist."}, {"q": "Which of these is a passive safety feature that protects during a crash?", "opts": ["Lane Keep Assist", "Adaptive Cruise Control", "Airbags", "Pedestrian Detection"], "a": 2, "why": "The handbook lists airbags under passive safety; they cushion the head and chest during a crash."}]}, {"n": 8, "title": "Public Transport – The Smart Way to Travel", "pages": "29", "focus": "Why public transport matters, choosing smart travel options, and safe behaviour at bus stops and stations.", "activity": "Plan a safe trip: choose walking for short distances, cycling when safe and nearby, or public transport where available.", "questions": [{"q": "Why does the handbook encourage public transport?", "opts": ["It moves many people at one time and can reduce road crowding", "It makes road signs unnecessary", "It means passengers need not follow rules", "It allows people to board moving vehicles"], "a": 0, "why": "The handbook says buses, metro and local trains move many people at one time and help reduce road crowding."}, {"q": "What should you do while waiting at a bus stop?", "opts": ["Stand at the edge of the road", "Push toward the door", "Wait in a queue", "Stand behind a moving bus"], "a": 2, "why": "The travel-safely panel tells students to wait in a queue at the bus stop or station."}, {"q": "When should you board a bus or train?", "opts": ["While it is moving slowly", "After passengers get off and it has stopped safely", "By jumping from the platform", "Before it reaches the stop"], "a": 1, "why": "The handbook says to let passengers get down first and not to board or jump from a moving bus or train."}]}, {"n": 9, "title": "Blind Spots", "pages": "30–31", "focus": "Visible and invisible zones around vehicles, especially large vehicles, and how to stay where the driver can see you.", "activity": "Study the truck diagram on page 31 and identify the red blind-spot areas and green visible areas.", "questions": [{"q": "What is a blind spot?", "opts": ["A place where the driver cannot see you", "A place with no road markings", "A road with no streetlights", "A place inside the vehicle"], "a": 0, "why": "The handbook defines blind spots as hidden areas around a vehicle that the driver cannot see."}, {"q": "In the handbook's diagram, what do the red areas represent?", "opts": ["Areas visible through mirrors", "Areas reserved for parking", "Blind spots where the driver cannot see you", "Pedestrian-only areas"], "a": 2, "why": "The red areas are marked as blind spots or invisible zones."}, {"q": "How can you check whether a driver may be able to see you?", "opts": ["Stand directly behind the vehicle", "Make sure you can see the driver's face in the mirror", "Stand close to the front wheel", "Walk between two large vehicles"], "a": 1, "why": "RoSakhi's reminder says that if you can see the driver's face in the mirror, the driver can see you too."}]}, {"n": 10, "title": "Good Samaritan", "pages": "32–33", "focus": "Helping a person injured in a road crash safely, and the protections described in the handbook.", "activity": "Practise the safe sequence: stay safe, alert a trusted adult, call 112, and keep the area clear.", "questions": [{"q": "What emergency number does the handbook tell readers to call after a road crash?", "opts": ["100", "101", "112", "139"], "a": 2, "why": "The Good Samaritan section tells readers to call 112 for emergency help."}, {"q": "What should a child do first if they see a road crash?", "opts": ["Enter the road immediately", "Stay safe and alert a trusted adult", "Gather a crowd around the injured person", "Take the injured person home"], "a": 1, "why": "RoSakhi says to stay safe and alert a trusted adult."}, {"q": "Should you move an injured person after a crash?", "opts": ["Always move them", "Move them to the footpath immediately", "Do not move them unless there is immediate danger", "Ask bystanders to lift them"], "a": 2, "why": "The handbook says to keep the area clear and not move an injured person unless there is immediate danger."}]}, {"n": 11, "title": "Traffic Signs and Traffic Control Signals", "pages": "34–36", "focus": "Mandatory, cautionary and informatory signs, plus vehicle and pedestrian signals.", "activity": "Identify the sign category, then decide what red, yellow and green pedestrian or vehicle signals mean.", "questions": [{"q": "What do cautionary or warning signs tell road users?", "opts": ["A possible danger is ahead; be alert", "Parking is available", "A vehicle must stop for fuel", "A hospital is nearby"], "a": 0, "why": "The handbook says cautionary signs warn about possible dangers ahead."}, {"q": "What does a triangular School Ahead sign tell you?", "opts": ["Speed up", "Be careful because a school is ahead and slow down", "Parking is allowed", "The road is closed"], "a": 1, "why": "School Ahead is shown as a cautionary sign: be careful and slow down."}, {"q": "What does a red pedestrian signal mean?", "opts": ["Cross quickly", "Walk on the road", "Stop and wait on the footpath", "Ignore it if no vehicle is visible"], "a": 2, "why": "The red pedestrian figure means STOP; pedestrians should wait on the footpath."}]}, {"n": 12, "title": "Road and Lane Markings", "pages": "37–38", "focus": "Lane lines, centre lines, zebra crossings, stop lines, yellow box junctions, rumble strips and road studs.", "activity": "Read each line marking carefully and decide when a vehicle may cross, change lanes or stop.", "questions": [{"q": "What does a solid yellow centre line mean in the handbook?", "opts": ["Do not cross or overtake", "You may always overtake", "It marks a parking area", "Pedestrians should walk on it"], "a": 0, "why": "The handbook says not to cross or overtake across a solid centre line."}, {"q": "When may a vehicle enter a yellow box junction?", "opts": ["Whenever the signal is green", "Only when there is clear space to exit", "To wait for a passenger", "To overtake another vehicle"], "a": 1, "why": "The handbook says to enter the yellow box only when there is clear space to exit and never stop inside it."}, {"q": "What does a broken white lane line separate?", "opts": ["Opposing traffic", "A footpath and a road", "Lanes going in the same direction", "A bus stop and a school"], "a": 2, "why": "The handbook says a broken white lane line separates lanes going in the same direction."}]}];
-const VIDEOS = [{"title": "Ministry of Road Transport & Highways – Road Safety channel", "url": "https://www.youtube.com/@ministryofroadtransporthig2611", "desc": "Official road-safety video channel. Choose short, age-appropriate clips and preview them before classroom use."}, {"title": "IndianOil – Road Safety Film: Be Vigilant", "url": "https://www.youtube.com/watch?v=shBw2_fFRiw", "desc": "A general road-safety awareness film covering safe road behaviour. Preview before sharing with younger students."}];
-const spotOptions = [
- {t:"A car driver appears to be using a mobile phone while driving.",ok:true,why:"The driver in the foreground appears to be looking at a phone. The handbook warns against mobile-phone distraction."},
- {t:"Children are running across the road between vehicles instead of using a safe crossing point.",ok:true,why:"The scene shows children running through traffic. The handbook says to use designated pedestrian facilities and walk, not run."},
- {t:"A child is cycling without a visible helmet.",ok:true,why:"The cyclist shown in the foreground is not visibly wearing a helmet. The cycling lesson includes a helmet as important safety gear."},
- {t:"A scooter is carrying a child, and the riders are not visibly wearing helmets.",ok:true,why:"The scooter rider and child are not visibly wearing helmets. The two-wheeler lesson says rider and pillion must wear proper helmets."},
- {t:"Vehicles appear to be parked near a No Parking sign.",ok:true,why:"The illustration shows a No Parking sign alongside parked two-wheelers. The traffic-sign lesson explains that parking is not permitted there."},
- {t:"The scene includes a school-ahead warning sign and a zebra crossing that road users should respect.",ok:true,why:"The School Ahead sign and zebra crossing are visible. Road users should slow down near schools and allow pedestrians to cross safely."},
- {t:"The green traffic light means pedestrians should ignore the zebra crossing.",ok:false,why:"That statement is not a safe observation. The handbook instructs pedestrians to use designated crossings and obey pedestrian signals."}
-];
-const $ = (s,root=document)=>root.querySelector(s);
-const grid = $('#lessonGrid');
-let state = {mode:'lesson', lessonIndex:0, questions:[], index:0, score:0, chosen:null, checked:false, final:false};
-let completed = new Set();
-try { completed = new Set(JSON.parse(window.localStorage.getItem('rosakhiCompleted')||'[]')); } catch (e) { /* progress storage may be unavailable in private browsing */ }
-function updateProgress(){const n=completed.size;$('#completedText').textContent=`${n} of 12 lesson checks completed`;$('#progressFill').style.width=(n/12*100)+'%';$('#progressbar').setAttribute('aria-valuenow',n);}
-function renderLessons(){grid.innerHTML='';LESSONS.forEach((l,i)=>{const card=document.createElement('article');card.className='lesson';card.innerHTML=`<div class="lesson-num" aria-hidden="true">${String(l.n).padStart(2,'0')}</div><div class="pages">HANDBOOK PAGES ${l.pages}</div><h3>${l.title}</h3><p>${l.focus}</p><div class="activity"><strong>Try this:</strong> ${l.activity}</div><button class="btn small ${completed.has(l.n)?'secondary':''}" data-lesson="${i}">${completed.has(l.n)?'Review lesson check ✓':'Start 3-question check'}</button>`;card.querySelector('button').addEventListener('click',()=>startLesson(i));grid.appendChild(card);});updateProgress();}
-function openModal(){ $('#quizModal').classList.add('show');document.body.style.overflow='hidden';$('#closeQuiz').focus();}
-function closeModal(){ $('#quizModal').classList.remove('show');document.body.style.overflow='';}
-function startLesson(i){state={mode:'lesson',lessonIndex:i,questions:LESSONS[i].questions,index:0,score:0,chosen:null,checked:false,final:false};$('#quizBadge').textContent=`Lesson ${LESSONS[i].n} · Pages ${LESSONS[i].pages}`;$('#quizTitle').textContent=LESSONS[i].title;renderQuestion();openModal();}
-function startFinal(){const qs=LESSONS.map(l=>l.questions[(l.n-1)%3]);state={mode:'final',lessonIndex:0,questions:qs,index:0,score:0,chosen:null,checked:false,final:true};$('#quizBadge').textContent='Final challenge · 12 questions';$('#quizTitle').textContent='RoSakhi Road Safety Champion Challenge';renderQuestion();openModal();}
-function renderQuestion(){const q=state.questions[state.index];const total=state.questions.length;$('#quizBody').innerHTML=`<div class="quiz-top"><strong>Question ${state.index+1} of ${total}</strong><span>Score: ${state.score}</span></div><div class="progressbar" style="margin-top:10px"><span style="width:${state.index/total*100}%"></span></div><p class="qtext">${q.q}</p><div class="options" id="quizOptions">${q.opts.map((o,j)=>`<button class="opt" data-option="${j}" aria-pressed="false">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div id="answerFeedback" aria-live="polite"></div><div class="quiz-controls"><button class="btn" id="checkAnswer" disabled>Check answer</button><button class="btn secondary hidden" id="nextQuestion">${state.index===total-1?'See results':'Next question'}</button></div>`;$('#quizOptions').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(state.checked)return;state.chosen=Number(b.dataset.option);$('#quizOptions').querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});$('#checkAnswer').disabled=false;}));$('#checkAnswer').addEventListener('click',checkAnswer);$('#nextQuestion').addEventListener('click',nextQuestion);}
-function checkAnswer(){if(state.chosen===null||state.checked)return;state.checked=true;const q=state.questions[state.index];const ok=state.chosen===q.a;if(ok)state.score++;$('#quizOptions').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===state.chosen)b.classList.add('wrong')});$('#answerFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><strong>${ok?'Correct! Well done.':'Not quite. Let’s learn from it.'}</strong><br>${q.why}</div>`;$('#checkAnswer').classList.add('hidden');$('#nextQuestion').classList.remove('hidden');}
-function nextQuestion(){if(state.index<state.questions.length-1){state.index++;state.chosen=null;state.checked=false;renderQuestion();return;}finishQuiz();}
-function finishQuiz(){const total=state.questions.length;const percent=Math.round(state.score/total*100);if(state.mode==='lesson'&&state.score>=2){const n=LESSONS[state.lessonIndex].n;completed.add(n);try { window.localStorage.setItem('rosakhiCompleted',JSON.stringify([...completed])); } catch (e) { /* quiz still works when storage is unavailable */ }updateProgress();renderLessons();}const heading=percent>=80?'Excellent work, Road Safety Champion!':percent>=50?'Good effort — keep practising!':'Keep learning with RoSakhi!';$('#quizBody').innerHTML=`<div style="padding:22px 0"><div class="result-score">${state.score}/${total}</div><p style="font-weight:850;color:var(--navy);font-size:1.2rem">${heading}</p><p>You answered ${state.score} out of ${total} questions correctly (${percent}%). ${state.mode==='lesson'?'A lesson check is marked complete when you score at least 2 out of 3.':'Revisit the lessons and try again to strengthen your road-safety knowledge.'}</p><div class="quiz-controls"><button class="btn" id="retryQuiz">Try again</button><button class="btn secondary" id="doneQuiz">Close</button></div></div>`;$('#retryQuiz').addEventListener('click',()=>state.mode==='final'?startFinal():startLesson(state.lessonIndex));$('#doneQuiz').addEventListener('click',closeModal);}
-function renderSpot(){const el=$('#spotList');el.innerHTML=spotOptions.map((o,i)=>`<label class="spot-opt"><input type="checkbox" value="${i}"><span>${o.t}</span></label>`).join('');}
-$('#checkSpot').addEventListener('click',()=>{const selected=[...$('#spotList').querySelectorAll('input:checked')].map(x=>Number(x.value));const good=selected.filter(i=>spotOptions[i].ok).length;const misses=spotOptions.filter((x,i)=>x.ok&&!selected.includes(i)).length;const falsePicks=selected.filter(i=>!spotOptions[i].ok).length;const fb=$('#spotFeedback');fb.classList.remove('hidden');fb.innerHTML=`<strong>You identified ${good} of ${spotOptions.filter(x=>x.ok).length} expected observations.</strong><p>Correct observations missed: ${misses}. Incorrect selections: ${falsePicks}.</p><ul>${spotOptions.filter(x=>x.ok).map(x=>`<li>${x.why}</li>`).join('')}</ul><p><strong>Think further:</strong> What could make this school zone safer? Consider safe crossing points, slower and attentive driving, clear footpaths, safe parking and adult supervision.</p>`;fb.scrollIntoView({behavior:'smooth',block:'nearest'});});
-$('#resetSpot').addEventListener('click',()=>{$('#spotList').querySelectorAll('input').forEach(x=>x.checked=false);$('#spotFeedback').classList.add('hidden');});
-function renderVideos(){const el=$('#videoGrid');el.innerHTML=VIDEOS.map((v,i)=>`<article class="video-card">${i===1?'<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;margin-bottom:14px;background:#e8f0f5"><iframe src="https://www.youtube-nocookie.com/embed/shBw2_fFRiw" title="IndianOil Road Safety Film - Be Vigilant" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>':''}<h3>${v.title}</h3><p>${v.desc}</p><a class="btn small" href="${v.url}" target="_blank" rel="noopener">Open video resource ↗</a></article>`).join('');}
-$('#finalQuiz').addEventListener('click',startFinal);$('#closeQuiz').addEventListener('click',closeModal);$('#quizModal').addEventListener('click',e=>{if(e.target===$('#quizModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-renderLessons();renderSpot();renderVideos();
-</script>
-</body></html>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">RO<span>SA</span>KHI</a>
+      <nav aria-label="Main navigation">
+        <a href="#flipbook">Flipbook</a>
+        <a href="#lessons">12 Lessons</a>
+        <a href="#activities">Activities</a>
+        <a href="#videos">Videos</a>
+        <a href="#share">Certificate &amp; QR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">ARAI &amp; Safety Research Foundation · Interactive Edition</div>
+            <h1>Learn road safety.<br>Choose safety every day.</h1>
+            <p>Explore the 40-page <strong>RoSakhi – Student Road Safety Handbook</strong> as an interactive flipbook with clickable chapter navigation, picture challenges, blind-spot &amp; physics labs, quizzes, and a printable Road Safety Champion certificate.</p>
+            <div class="actions">
+              <a class="btn" href="#flipbook">Open Interactive Flipbook →</a>
+              <a class="btn orange" href="#activities">Play Picture Challenges</a>
+              <a class="btn secondary" href="#lessons">12 Lesson Quizzes</a>
+            </div>
+            <div class="notice"><strong>A-R-A-I:</strong> Abide Rules, Avoid Incidents · Stop. Look. Think. Choose Safety.</div>
+          </div>
+          <img class="hero-art" src="assets/cover-01.jpg" alt="RoSakhi Student Road Safety Handbook cover featuring mascot RoSakhi in a helmet and reflective vest">
+        </div>
+
+        <!-- Page 4: Meet RoSakhi Interactive Anatomy -->
+        <div class="mascot-strip" aria-label="Meet RoSakhi safety symbols from page 4">
+          <div class="mascot-head">
+            <div>
+              <span class="pill blue">Handbook Page 4</span>
+              <strong style="margin-left:8px;color:var(--navy)">Meet RoSakhi — Tap any safety symbol she wears to learn why it matters:</strong>
+            </div>
+          </div>
+          <div class="mascot-chips" id="mascotChips"></div>
+          <div class="mascot-detail" id="mascotDetail">Tap any badge above to discover how RoSakhi's outfit teaches road safety!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive FlipHTML5 Flipbook + Chapter Navigation -->
+    <section class="section" id="flipbook">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Interactive RoSakhi Digital Flipbook</h2>
+            <p class="section-sub">Flip through the full 40-page FlipHTML5 publication below, or tap any chapter pill to jump directly to that lesson's page.</p>
+          </div>
+          <span class="pill">FlipHTML5 · 40 Pages</span>
+        </div>
+
+        <div class="flipbook-card">
+          <div class="chapter-bar" id="chapterBar" aria-label="Jump to handbook chapter"></div>
+          <div class="flipbook-toolbar">
+            <div>
+              <strong id="flipCurrentLabel">Viewing: Cover (Page 1)</strong>
+              <span style="color:var(--muted);font-size:0.86rem;margin-left:8px">Tip: Use arrows on the book edges to turn pages.</span>
+            </div>
+            <a class="btn small secondary" id="flipExternalLink" href="https://online.fliphtml5.com/wbtfzw/cqcv/#p=1" target="_blank" rel="noopener">Open This Page in New Tab ↗</a>
+          </div>
+          <div class="flip-frame-wrap">
+            <iframe id="flipbookFrame" src="https://online.fliphtml5.com/wbtfzw/cqcv/#p=1" title="RoSakhi Student Road Safety Handbook Interactive Flipbook" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 12 Lessons + Quizzes -->
+    <section class="section alt" id="lessons">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Explore All 12 Lessons &amp; Knowledge Checks</h2>
+            <p class="section-sub">Each lesson matches the handbook pages, includes a 3-question interactive check with explanations, and links right back to its flipbook page.</p>
+          </div>
+          <button class="btn orange" id="finalQuizTop">Take Final 12-Question Challenge</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div>
+            <strong id="completedText">0 of 12 lesson checks completed</strong>
+            <div style="font-size:0.82rem;color:var(--muted)">Progress is saved locally in your browser only — no personal data is collected or uploaded.</div>
+          </div>
+          <div class="progressbar" role="progressbar" aria-label="Lesson completion" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressbar">
+            <span id="progressFill"></span>
+          </div>
+        </div>
+
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Student Activities Lab -->
+    <section class="section" id="activities">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Student Activities Lab</h2>
+            <p class="section-sub">Hands-on activities adapted from the handbook's picture challenges, diagrams, and safety drills.</p>
+          </div>
+          <span class="pill orange">4 Interactive Challenges</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Student activities">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="spot">1. Spot Unsafe Acts (p. 36)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="cycle">2. Cycling Gear &amp; ABCC (p. 14–18)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="physics">3. Blind Spots &amp; Physics (p. 24, 31)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="signs">4. Traffic Signs &amp; 4 Es (p. 13, 34)</button>
+        </div>
+
+        <!-- TAB 1: Page 36 Spot the Unsafe Acts -->
+        <div class="panel" id="tab-spot" role="tabpanel">
+          <div class="section-head" style="margin-bottom:14px">
+            <div>
+              <h3 style="margin:0;color:var(--navy)">Page 36: Spot the Unsafe Acts &amp; Ignored Signs</h3>
+              <p class="section-sub">Click directly on unsafe behaviours or ignored signs in the school-zone scene below to discover all <strong>8 hazards</strong>. Need help? Toggle hint pins or tap items on the right.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn small secondary" id="toggleHints">Show Hint Pins</button>
+              <button class="btn small secondary" id="resetSpot">Reset Activity</button>
+            </div>
+          </div>
+
+          <div class="hotspot-layout">
+            <div>
+              <div class="hotspot-stage" id="hotspotStage">
+                <img src="assets/spot-unsafe-acts-36.jpg" id="spotImg" alt="Page 36 illustration: Sunrise Public School road scene with traffic violations">
+              </div>
+              <p id="spotClickMsg" class="notice" aria-live="polite">Click on the picture where you spot something unsafe!</p>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong style="color:var(--navy)" id="spotCountText">0 of 8 hazards spotted</strong>
+                <span class="pill" id="spotBadge">Keep looking</span>
+              </div>
+              <div class="spot-cards" id="spotCards"></div>
+            </div>
+          </div>
+
+          <!-- Q3 from Page 36 -->
+          <div class="q3-box">
+            <strong style="color:var(--navy)">Page 36 Question 3: What should be done to make this school zone safer?</strong>
+            <p style="margin:4px 0 8px;font-size:0.88rem;color:var(--muted)">Select all effective safety improvements below, then check your plan:</p>
+            <div class="q3-grid" id="q3Grid"></div>
+            <button class="btn small" id="checkQ3">Check Safety Plan</button>
+            <div id="q3Feedback" class="hidden" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Cycling Safety Gear & ABCC -->
+        <div class="panel hidden" id="tab-cycle" role="tabpanel">
+          <div class="lab-grid">
+            <div class="svg-box">
+              <h3 style="margin:0 0 6px;color:var(--navy)">Page 18 Challenge: Identify All 8 Cycling Safety Gears</h3>
+              <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted)">Select a safety gear item on the right, then click its matching numbered marker on the cycle diagram (from pages 14 &amp; 18).</p>
+              <svg viewBox="0 0 460 270" aria-label="Interactive bicycle safety gear diagram">
+                <rect x="0" y="220" width="460" height="50" fill="#dce6ee"/>
+                <line x1="0" y1="220" x2="460" height="0" stroke="#9ab0c2" stroke-width="3"/>
+                <!-- Wheels -->
+                <circle cx="120" cy="180" r="48" fill="none" stroke="#243b53" stroke-width="8"/>
+                <circle cx="340" cy="180" r="48" fill="none" stroke="#243b53" stroke-width="8"/>
+                <!-- Frame -->
+                <polyline points="120,180 215,180 295,112 185,112 120,180" fill="none" stroke="#e4572e" stroke-width="8" stroke-linejoin="round"/>
+                <line x1="215" y1="180" x2="180" y2="95" stroke="#e4572e" stroke-width="8"/>
+                <line x1="340" y1="180" x2="290" y2="90" stroke="#243b53" stroke-width="7"/>
+                <line x1="275" y1="90" x2="312" y2="90" stroke="#243b53" stroke-width="6" stroke-linecap="round"/>
+                <!-- Seat -->
+                <rect x="165" y="88" width="32" height="10" rx="5" fill="#1f2933"/>
+                <!-- Rider silhouette + Helmet + Vest -->
+                <circle cx="222" cy="48" r="17" fill="#ffd4b2"/>
+                <path d="M204 45 C206 24, 238 24, 240 45 Z" fill="#f5b700" stroke="#1f2933" stroke-width="2"/>
+                <path d="M205 68 L242 68 L236 116 L200 116 Z" fill="#d9f94e" stroke="#65a30d" stroke-width="2"/>
+                <line x1="234" y1="78" x2="292" y2="90" stroke="#1f2933" stroke-width="6" stroke-linecap="round"/>
+                <!-- Safety features highlights -->
+                <circle cx="312" cy="96" r="7" fill="#fbbf24" stroke="#1f2933"/> <!-- Front light -->
+                <rect x="303" y="109" width="10" height="12" rx="2" fill="#e2e8f0" stroke="#475569"/> <!-- Front reflector -->
+                <rect x="162" y="105" width="12" height="8" rx="2" fill="#ef4444"/> <!-- Rear light -->
+                <rect x="92" y="148" width="10" height="14" rx="2" fill="#dc2626" stroke="#fff"/> <!-- Red reflector -->
+                <ellipse cx="340" cy="152" rx="10" ry="4" fill="#f97316"/> <!-- Lateral reflector -->
+                <rect x="206" y="176" width="18" height="8" rx="2" fill="#f59e0b"/> <!-- Pedal reflector -->
+                <!-- Clickable hotspots -->
+                <g class="cycle-pin" data-gear="helmet" style="cursor:pointer"><circle cx="222" cy="30" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="222" y="35" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">1</text></g>
+                <g class="cycle-pin" data-gear="vest" style="cursor:pointer"><circle cx="218" cy="92" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="218" y="97" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">2</text></g>
+                <g class="cycle-pin" data-gear="frontLight" style="cursor:pointer"><circle cx="332" cy="92" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="332" y="97" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">3</text></g>
+                <g class="cycle-pin" data-gear="frontRefl" style="cursor:pointer"><circle cx="330" cy="122" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="330" y="127" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">4</text></g>
+                <g class="cycle-pin" data-gear="rearLight" style="cursor:pointer"><circle cx="145" cy="105" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="145" y="110" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">5</text></g>
+                <g class="cycle-pin" data-gear="redRefl" style="cursor:pointer"><circle cx="82" cy="154" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="82" y="159" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">6</text></g>
+                <g class="cycle-pin" data-gear="lateralRefl" style="cursor:pointer"><circle cx="372" cy="156" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="372" y="161" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">7</text></g>
+                <g class="cycle-pin" data-gear="pedalRefl" style="cursor:pointer"><circle cx="215" cy="204" r="14" fill="#1469a7" stroke="#fff" stroke-width="2"/><text x="215" y="209" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">8</text></g>
+              </svg>
+              <div id="gearFeedback" class="feedback info" aria-live="polite">Step 1: Pick a gear name on the right, then tap its number (1–8) on the bicycle!</div>
+            </div>
+
+            <div>
+              <strong style="color:var(--navy)">Select a gear item to place it (<span id="gearScore">0/8</span> matched):</strong>
+              <div class="gear-list" id="gearList" style="margin:10px 0 18px"></div>
+
+              <div class="q3-box" style="margin-top:0">
+                <strong style="color:var(--navy)">Page 15–16: ABCC Pre-Ride Check &amp; Hand Signals</strong>
+                <p style="margin:4px 0 8px;font-size:0.86rem;color:var(--muted)">Tick all 4 checks before riding, or tap a signal to read how to perform it:</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="abccBoxes">
+                  <label class="check-card" style="flex:1;min-width:110px"><input type="checkbox"><span><strong>A</strong>ir (tyres)</span></label>
+                  <label class="check-card" style="flex:1;min-width:110px"><input type="checkbox"><span><strong>B</strong>rake</span></label>
+                  <label class="check-card" style="flex:1;min-width:110px"><input type="checkbox"><span><strong>C</strong>hain</span></label>
+                  <label class="check-card" style="flex:1;min-width:110px"><input type="checkbox"><span><strong>C</strong>lean</span></label>
+                </div>
+                <div class="mascot-chips" id="signalChips"></div>
+                <div class="mascot-detail" id="signalDetail">Tap any of the 6 cycling hand signals above to practise it.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Blind Spots & Crash Physics -->
+        <div class="panel hidden" id="tab-physics" role="tabpanel">
+          <div class="lab-grid">
+            <!-- Page 31 Blind Spot Simulator -->
+            <div class="svg-box">
+              <h3 style="margin:0 0 6px;color:var(--navy)">Page 31: Truck Blind-Spot Explorer</h3>
+              <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted)">Click any of the 4 people/vehicles around the truck to test whether the truck driver can see them.</p>
+              <svg viewBox="0 0 420 290" aria-label="Top-down truck blind spot diagram">
+                <rect x="0" y="0" width="420" height="290" rx="12" fill="#dbe3ea"/>
+                <!-- Road lanes -->
+                <line x1="120" y1="0" x2="120" y2="290" stroke="#fff" stroke-width="3" stroke-dasharray="10 10"/>
+                <line x1="300" y1="0" x2="300" y2="290" stroke="#fff" stroke-width="3" stroke-dasharray="10 10"/>
+                <!-- Green visible cones -->
+                <polygon points="180,68 135,10 285,10 240,68" fill="rgba(30,130,82,0.30)"/>
+                <polygon points="175,86 70,220 115,245 175,110" fill="rgba(30,130,82,0.28)"/>
+                <polygon points="245,86 350,220 305,245 245,110" fill="rgba(30,130,82,0.28)"/>
+                <!-- Red blind spot zones -->
+                <polygon points="180,68 240,68 232,46 188,46" fill="rgba(194,51,64,0.45)"/>
+                <polygon points="175,86 175,212 130,212 130,108" fill="rgba(194,51,64,0.42)"/>
+                <polygon points="245,86 245,212 290,212 290,108" fill="rgba(194,51,64,0.42)"/>
+                <rect x="174" y="212" width="72" height="68" fill="rgba(194,51,64,0.45)"/>
+                <!-- Truck -->
+                <rect x="176" y="68" width="68" height="36" rx="8" fill="#1d4ed8"/>
+                <rect x="184" y="72" width="52" height="12" rx="3" fill="#93c5fd"/>
+                <rect x="174" y="104" width="72" height="108" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+                <text x="210" y="162" text-anchor="middle" fill="#334155" font-size="12" font-weight="800">TRUCK</text>
+                <!-- Interactive test targets -->
+                <g class="bs-target" data-bs="front" style="cursor:pointer">
+                  <circle cx="210" cy="54" r="14" fill="#c23340" stroke="#fff" stroke-width="2"/>
+                  <text x="210" y="59" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">A</text>
+                </g>
+                <g class="bs-target" data-bs="sideBlind" style="cursor:pointer">
+                  <circle cx="152" cy="148" r="14" fill="#c23340" stroke="#fff" stroke-width="2"/>
+                  <text x="152" y="153" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">B</text>
+                </g>
+                <g class="bs-target" data-bs="rear" style="cursor:pointer">
+                  <circle cx="210" cy="248" r="14" fill="#c23340" stroke="#fff" stroke-width="2"/>
+                  <text x="210" y="253" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">C</text>
+                </g>
+                <g class="bs-target" data-bs="mirror" style="cursor:pointer">
+                  <circle cx="315" cy="208" r="14" fill="#1e8252" stroke="#fff" stroke-width="2"/>
+                  <text x="315" y="213" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">D</text>
+                </g>
+              </svg>
+              <div id="bsFeedback" class="feedback info" aria-live="polite">Tap markers <strong>A, B, C, or D</strong> around the truck to test visibility!</div>
+            </div>
+
+            <!-- Page 24-25 Inertia & Seatbelt Physics Demo -->
+            <div>
+              <div class="svg-box">
+                <h3 style="margin:0 0 6px;color:var(--navy)">Page 24–25: Crash Physics &amp; Inertia Demo</h3>
+                <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted)">See what happens to a passenger (orange dot) due to <strong>inertia</strong> when a car stops suddenly.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn small" id="simBeltOn">Brake WITH Seat Belt</button>
+                  <button class="btn small orange" id="simBeltOff">Brake WITHOUT Seat Belt</button>
+                  <button class="btn small secondary" id="simReset">Reset Car</button>
+                </div>
+                <div class="physics-track" aria-hidden="true">
+                  <div class="car-body" id="simCar">CAR<span class="passenger-dot" id="simPassenger"></span></div>
+                  <div class="wall-stop"></div>
+                </div>
+                <div id="simFeedback" class="feedback info" aria-live="polite">Press a button above to test inertia. (WHO data: seat belts reduce death risk by <strong>50%</strong> for drivers, <strong>45%</strong> front passengers, and <strong>25%</strong> rear passengers.)</div>
+              </div>
+
+              <div class="q3-box">
+                <strong style="color:var(--navy)">Page 28 Quick Check: Active vs. Passive Car Safety</strong>
+                <p style="margin:4px 0 8px;font-size:0.86rem;color:var(--muted)">Which feature <strong>prevents</strong> a crash (Active) vs. <strong>protects</strong> during a crash (Passive)?</p>
+                <div id="activePassiveBox" style="display:grid;gap:8px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Traffic Signs & 4 Es -->
+        <div class="panel hidden" id="tab-signs" role="tabpanel">
+          <div class="section-head" style="margin-bottom:14px">
+            <div>
+              <h3 style="margin:0;color:var(--navy)">Page 34: Classify the Traffic Signs</h3>
+              <p class="section-sub">Tap whether each sign is <strong>Mandatory</strong> (Circle/Octagon — Must Obey), <strong>Cautionary</strong> (Triangle — Be Alert), or <strong>Informatory</strong> (Blue Rectangle — Guide).</p>
+            </div>
+            <span class="pill" id="signScorePill">0 / 6 classified</span>
+          </div>
+          <div class="signs-grid" id="signsGrid"></div>
+
+          <div class="q3-box" style="margin-top:20px">
+            <strong style="color:var(--navy)">Page 13: Match the 4 Es of Road Safety</strong>
+            <div id="fourEsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Videos & Multimedia -->
+    <section class="section alt" id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Watch &amp; Learn: Road Safety Videos</h2>
+            <p class="section-sub">Supplementary video resources mapped to the handbook. Teachers and parents should preview videos before classroom screening.</p>
+          </div>
+          <span class="pill blue">Multimedia Resources</span>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Student Certificate & Shareable QR Code -->
+    <section class="section" id="share">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Road Safety Champion Certificate &amp; Shareable QR Code</h2>
+            <p class="section-sub">Personalize your local certificate (from Page 5's handbook card) and generate a scannable QR code for schools, teachers, and students.</p>
+          </div>
+          <span class="pill">Publish &amp; Share</span>
+        </div>
+
+        <div class="share-grid">
+          <!-- Certificate -->
+          <div class="panel">
+            <h3 style="margin:0 0 6px;color:var(--navy)">Your Local Achievement Certificate</h3>
+            <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted)">Optional: type your first name and school name below to print or save a PDF certificate. Nothing is sent over the internet.</p>
+            <div class="field-row">
+              <input type="text" id="certStudentInput" placeholder="Student Name (optional)" aria-label="Student name for certificate">
+              <input type="text" id="certSchoolInput" placeholder="School Name (optional)" aria-label="School name for certificate">
+            </div>
+            <div class="cert-box" id="certPrintArea">
+              <div class="eyebrow">ARAI &amp; Safety Research Foundation · RoSakhi Initiative</div>
+              <h3>Certificate of Road Safety Readiness</h3>
+              <p style="margin:4px 0;color:var(--muted)">Proudly presented to</p>
+              <div class="cert-name" id="certStudentDisplay">Road Safety Champion</div>
+              <div style="font-size:0.9rem;color:var(--navy);font-weight:700" id="certSchoolDisplay">RoSakhi Student Ambassador</div>
+              <p style="margin:10px 0 6px;font-size:0.9rem" id="certStatsDisplay">Completed 0/12 lesson checks · Spotted 0/8 Page-36 hazards</p>
+              <div style="font-weight:800;color:var(--green);font-size:0.92rem">Pledge: "Stop. Look. Think. Choose Safety — Abide Rules, Avoid Incidents."</div>
+            </div>
+            <div class="actions" style="margin-top:14px">
+              <button class="btn green" id="printCertBtn">Print / Save Certificate PDF</button>
+            </div>
+          </div>
+
+          <!-- QR Code Generator -->
+          <div class="panel">
+            <h3 style="margin:0 0 6px;color:var(--navy)">Shareable Link &amp; QR Code</h3>
+            <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted)">Paste your published GitHub Pages or FlipHTML5 Minisite URL to generate a classroom-ready QR code.</p>
+            <div class="field-row">
+              <input type="url" id="qrUrlInput" value="https://online.fliphtml5.com/wbtfzw/cqcv/" aria-label="URL for QR code">
+              <button class="btn small" id="genQrBtn">Generate QR</button>
+            </div>
+            <div class="qr-preview" id="qrPreview" aria-live="polite"></div>
+            <div class="actions" style="margin-top:8px">
+              <button class="btn small secondary" id="copyShareUrl">Copy URL</button>
+              <button class="btn small secondary" id="downloadQrSvg">Download QR (SVG)</button>
+              <button class="btn small secondary" id="downloadQrPng">Download QR (PNG)</button>
+            </div>
+            <p id="qrStatus" class="notice" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>RoSakhi – Your companion for safe journeys, every day, every time.</strong>
+      <p class="smallprint">Supplementary interactive learning hub adapted from the 40-page RoSakhi Student Road Safety Handbook, published by The Automotive Research Association of India (ARAI) and Safety Research Foundation (SRF), 2026. All original rights remain with ARAI and SRF; obtain prior written permission before public redistribution. Does not replace official laws or adult supervision.</p>
+      <p class="smallprint">Emergency reminder (Page 32): Stay safe, alert a trusted adult, call <strong>112</strong>, and do not move an injured person unless there is immediate danger.</p>
+    </div>
+  </footer>
+
+  <!-- Quiz Modal -->
+  <div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="pill" id="quizBadge">Lesson check</span>
+          <h2 id="quizTitle" style="margin:8px 0 0;color:var(--navy)">Knowledge check</h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn small secondary hidden" id="speakBtn" type="button" title="Listen to question">🔊 Listen</button>
+          <button class="close" id="closeQuiz" aria-label="Close quiz">×</button>
+        </div>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const FLIPBOOK_BASE = 'https://online.fliphtml5.com/wbtfzw/cqcv/';
+
+    const MASCOT_ITEMS = [
+      { id: 'helmet', label: 'Helmet & Light', text: 'Safety comes first! Her sturdy helmet and mounted safety light protect her head and keep her visible.' },
+      { id: 'face', label: 'Traffic-Sign Face', text: 'Inspired by a mandatory circular traffic sign, symbolising awareness and vigilance on the road.' },
+      { id: 'cone', label: 'Traffic Cone Dress', text: 'Shaped like a traffic safety cone — a universally recognised symbol of caution and protection.' },
+      { id: 'vest', label: 'Reflective Vest', text: 'High-visibility reflective vest & strips help drivers spot you from afar, especially in low light.' },
+      { id: 'belt', label: 'Buckled Seatbelt Bag', text: 'A unique purse shaped like a buckled seatbelt reminds everyone: buckle up before every journey!' },
+      { id: 'socks', label: 'Zebra Crossing Socks', text: 'Zebra-crossing wristbands and socks remind pedestrians to cross calmly only at safe crossings.' },
+      { id: 'shoes', label: 'Safety Shoes', text: 'Closed, sturdy footwear protects feet while walking, cycling, or riding two-wheelers (avoid slippers).' },
+      { id: 'placard', label: 'A-R-A-I Placard', text: 'RoSakhi\'s signature message: A-R-A-I = Abide Rules, Avoid Incidents!' }
+    ];
+
+    const CHAPTERS = [
+      { label: 'Cover (p.1)', page: 1 },
+      { label: 'Meet RoSakhi (p.4)', page: 4 },
+      { label: 'Contents (p.5)', page: 5 },
+      { label: 'L1: Intro (p.6)', page: 6 },
+      { label: 'L2: Pedestrian (p.10)', page: 10 },
+      { label: 'L3: 4 Es (p.13)', page: 13 },
+      { label: 'L4: Cycling (p.14)', page: 14 },
+      { label: 'L5: Two-Wheeler (p.19)', page: 19 },
+      { label: 'L6: School Bus (p.22)', page: 22 },
+      { label: 'L7: Physics & Belts (p.24)', page: 24 },
+      { label: 'L8: Public Transit (p.29)', page: 29 },
+      { label: 'L9: Blind Spots (p.30)', page: 30 },
+      { label: 'L10: Good Samaritan (p.32)', page: 32 },
+      { label: 'L11: Traffic Signs (p.34)', page: 34 },
+      { label: 'Spot Unsafe Acts (p.36)', page: 36 },
+      { label: 'L12: Lane Markings (p.37)', page: 37 }
+    ];
+
+    const LESSONS = [
+      {
+        n: 1, title: 'Introduction to Road Safety', pages: '6–9', startPage: 6,
+        focus: 'Why road safety matters to children, why kids are harder for drivers to see, and how road safety works as an 8-part shared system.',
+        activity: 'Read Arati\'s Story on page 9 and remember: "Being safe is always better than being fast."',
+        questions: [
+          { q: 'Why may children be harder for drivers to see?', opts: ['Children are shorter and may be hidden behind parked cars or buses', 'Children always walk slowly', 'Children wear bright clothes', 'Children are taller than vehicles'], a: 0, why: 'Page 7 explains that children are shorter and can be hidden behind parked cars, buses, and other vehicles.' },
+          { q: 'Why can judging a vehicle\'s speed be difficult for children?', opts: ['Vehicles do not make noise', 'Children are still learning to judge speed and distance', 'Roads are always empty', 'Traffic signs change colour'], a: 1, why: 'Page 7 highlights that children are still learning to judge how fast a vehicle is moving and how far away it is.' },
+          { q: 'Who has the first right on the road (Page 9)?', opts: ['Cars', 'Buses', 'Pedestrians', 'Motorbikes'], a: 2, why: 'Pages 9–10 state clearly: Pedestrians have the first right on the road.' }
+        ]
+      },
+      {
+        n: 2, title: 'Pedestrian Safety', pages: '10–12', startPage: 10,
+        focus: 'Safe crossing steps, pedestrian facilities, Supreme Court footpath rights (2026 INSC 647), and walking safely where there is no pavement.',
+        activity: 'Practise looking right, left, right before crossing and never use earphones while walking.',
+        questions: [
+          { q: 'The pedestrian signal is red, but the road looks clear. What should you do?', opts: ['Run across quickly', 'Wait for the green pedestrian signal', 'Follow a friend who crosses', 'Cross between parked vehicles'], a: 1, why: 'Arati\'s story (p. 9) & Page 12 remind us to wait for the green signal—a speeding vehicle can arrive suddenly.' },
+          { q: 'In which order should you look before crossing?', opts: ['Left, left, right', 'Straight ahead only', 'Right, left, right', 'Look only at the signal'], a: 2, why: 'Page 10 DO\'s and Page 12 instruct: look right, left, and right again before crossing.' },
+          { q: 'If there is no pavement, which side should you walk on?', opts: ['The right-hand side, facing oncoming traffic', 'The middle of the road', 'The left-hand side with your back to traffic', 'Between parked vehicles'], a: 0, why: 'Page 10 states: if there is no pavement, walk on the right-hand side of the road facing oncoming traffic.' }
+        ]
+      },
+      {
+        n: 3, title: 'The 4 Es of Road Safety', pages: '13', startPage: 13,
+        focus: 'How Education, Engineering, Enforcement, and Emergency Care work together to prevent road crashes and save lives.',
+        activity: 'Try the 4 Es matcher in the Activities Lab below.',
+        questions: [
+          { q: 'Which E includes road-safety lessons and school awareness campaigns?', opts: ['Engineering', 'Education', 'Enforcement', 'Emergency Care'], a: 1, why: 'Education teaches safe habits through lessons, school activities, and awareness campaigns.' },
+          { q: 'Designing safer crossings, junctions, signs, and lighting is which E?', opts: ['Engineering', 'Education', 'Emergency Care', 'Enforcement'], a: 0, why: 'Engineering improves roads, crossings, school zones, lighting, and vehicle safety.' },
+          { q: 'What should you do when emergency help is needed after a crash?', opts: ['Crowd around the injured person', 'Move the injured person immediately', 'Call 112, share the exact location and keep the road clear', 'Leave without telling anyone'], a: 2, why: 'Emergency Care (p. 13) says: call 112, share the exact location, and keep the road clear.' }
+        ]
+      },
+      {
+        n: 4, title: 'Cycling Safety', pages: '14–18', startPage: 14,
+        focus: '8 cycling safety gears, ABCC pre-ride maintenance checks, 6 cycling hand signals, and Sakshi\'s cycling story.',
+        activity: 'Complete the 8-part Cycling Gear Diagram challenge in Tab 2 of the Activities Lab.',
+        questions: [
+          { q: 'What does ABCC stand for in the cycle-maintenance check?', opts: ['Air, Brake, Chain, Clean', 'Alert, Bell, Control, Care', 'Air, Balance, Corner, Chain', 'Brake, Bell, Cycle, Clean'], a: 0, why: 'Page 15 defines ABCC as Air (tyres), Brake, Chain, and Clean.' },
+          { q: 'How do you signal a left turn while cycling?', opts: ['Raise the right arm upward', 'Point down at the road', 'Stretch the left arm straight out to the left', 'Wave both arms'], a: 2, why: 'Page 16 shows Left Turn: stretch your left arm straight out to the left.' },
+          { q: 'Which cycling hand signal warns riders behind you about a pothole or obstacle?', opts: ['Right arm bent upward', 'Arm pointing down at the hazard on the road', 'Right arm waving backward', 'Both hands off the handlebar'], a: 1, why: 'Page 16 Signal 5 (Road Hazard): point down at the pothole or obstacle on the road.' }
+        ]
+      },
+      {
+        n: 5, title: 'Two-Wheeler Safety & Helmets', pages: '19–21', startPage: 19,
+        focus: 'Proper helmets (BIS/ISI mark IS 4151), helmet safety levels, avoiding triple riding/phones, and CMVR child safety rules.',
+        activity: 'Compare Full-Face vs. Half Helmets (p. 20) and read Anaya\'s true story (p. 21).',
+        questions: [
+          { q: 'Who must wear a helmet on a two-wheeler under Motor Vehicles Act Section 129?', opts: ['Only the rider', 'Only adults', 'Both the rider and the pillion passenger', 'No one on a short trip'], a: 2, why: 'Pages 19 & 21 confirm wearing a BIS/ISI-marked (IS 4151) helmet is mandatory for both rider and pillion.' },
+          { q: 'Which type of helmet is rated "Safest" on page 20 because it protects the whole head and face?', opts: ['Half helmet', 'Three-quarter shell helmet', 'Full-face helmet', 'Cap without chin strap'], a: 2, why: 'Page 20 ranks Full-Face Helmet as Safest (whole head and face) and Half Helmet as Unsafe.' },
+          { q: 'Under CMVR Rule 138(7), what is the maximum speed when carrying a child under 4 years?', opts: ['40 km/h (with safety harness & suitable helmet)', '60 km/h', '80 km/h', 'No speed limit'], a: 0, why: 'Page 19 states children under 4 must sit behind with a safety harness & helmet, at max speed 40 km/h.' }
+        ]
+      },
+      {
+        n: 6, title: 'School Bus Safety', pages: '22–23', startPage: 22,
+        focus: 'The C.A.R.E.F.U.L. rules for boarding, riding, and exiting a school bus safely, plus Rayan\'s Quick Thinking story.',
+        activity: 'Recite C.A.R.E.F.U.L. and spot why most school bus accidents happen while boarding or getting off.',
+        questions: [
+          { q: 'How should students climb into a school bus ("C" in C.A.R.E.F.U.L.)?', opts: ['In a queue, without pushing or running', 'By racing to the door', 'Through the window', 'While the bus is moving'], a: 0, why: 'C stands for: Climb in a queue — no pushing or running (p. 22).' },
+          { q: 'From which side should students enter and exit a school bus?', opts: ['The road side', 'The footpath side only', 'Either side, depending on traffic', 'Near passing vehicles'], a: 1, why: 'E stands for: Enter and exit from the footpath side only.' },
+          { q: 'What should you never do when getting off a school bus?', opts: ['Wait patiently', 'Use the footpath side', 'Cross in front of the bus', 'Look both ways before crossing'], a: 2, why: 'U stands for: Understand the risk — never cross in front of the bus (the driver may not see you!).' }
+        ]
+      },
+      {
+        n: 7, title: 'Crashes, Physics, Injuries & Protection', pages: '24–28', startPage: 24,
+        focus: 'Inertia, speed impact, 3-point seat belts, WHO fatality-reduction stats, Child Restraint Systems (CRS), and Active vs. Passive safety.',
+        activity: 'Run the Inertia Crash Physics Demo in Tab 3 of the Activities Lab.',
+        questions: [
+          { q: 'Why does your body move forward when a vehicle stops suddenly?', opts: ['Because of inertia', 'Because the seat pushes forward', 'Because the road is sloped', 'Because of the horn'], a: 0, why: 'Page 24 explains inertia keeps your body moving forward unless a seat belt holds you safely in place.' },
+          { q: 'Where should children under 13 years sit in a car (Page 26)?', opts: ['In the front seat near the airbag', 'In the back seat, buckled up', 'On an adult\'s lap', 'Standing between seats'], a: 1, why: 'Pages 26–27 explain the back seat is safest because front airbags can injure small children.' },
+          { q: 'Which of these is a PASSIVE safety feature that protects occupants during a crash?', opts: ['ABS (Anti-lock Braking System)', 'Lane Keep Assist', 'Airbags and Crumple Zones', 'Blind Spot Monitoring'], a: 2, why: 'Page 28 separates Active Safety (prevents crashes) from Passive Safety (airbags, seat belts, crumple zones).' }
+        ]
+      },
+      {
+        n: 8, title: 'Public Transport – The Smart Way', pages: '29', startPage: 29,
+        focus: 'Why buses, metro, and local trains reduce road crowding and pollution, plus safe queuing and boarding etiquette.',
+        activity: 'Choose Smart Travel: Walk for short trips, cycle safely nearby, or prefer public transport.',
+        questions: [
+          { q: 'Why does the handbook encourage public transport?', opts: ['It moves many people at once and reduces road crowding', 'It makes road signs unnecessary', 'It lets passengers skip rules', 'It allows boarding moving trains'], a: 0, why: 'Page 29 shows one bus or metro carries many passengers, reducing traffic and pollution.' },
+          { q: 'What should you do while waiting at a bus stop or metro station?', opts: ['Stand at the platform edge', 'Push toward the door', 'Wait in a queue away from the edge', 'Stand behind a reversing bus'], a: 2, why: 'Page 29 Travel Safely: wait in a queue and stand away from the platform edge.' },
+          { q: 'When should you board a bus or train?', opts: ['While it is slowing down', 'After passengers get down and it has stopped safely', 'By jumping from the platform', 'Before it reaches the stop'], a: 1, why: 'Let passengers get down first and never board or jump from a moving bus or train.' }
+        ]
+      },
+      {
+        n: 9, title: 'Blind Spots', pages: '30–31', startPage: 30,
+        focus: 'Visible mirror zones vs. invisible blind spots around cars, buses, and trucks — where ~60% of large-vehicle pedestrian crashes happen.',
+        activity: 'Test the Truck Blind-Spot Explorer in Tab 3 of the Activities Lab.',
+        questions: [
+          { q: 'What is a blind spot?', opts: ['A hidden area around a vehicle the driver cannot see, even with mirrors', 'A road without streetlights', 'A place with faded paint', 'A spot inside the boot'], a: 0, why: 'Page 30 defines blind spots (red zones) as hidden areas the driver cannot see even with mirrors.' },
+          { q: 'In Page 31\'s truck diagram, what do the GREEN areas represent?', opts: ['Areas reserved for parking', 'Visible safe zones seen through windscreen or mirrors', 'Blind spots', 'Cycling stunts zones'], a: 1, why: 'Green Areas = Visible Zones where the driver can clearly see you and react if needed.' },
+          { q: 'How can you check if a driver can probably see you?', opts: ['Stand directly behind the truck', 'Make sure you can see the driver\'s face in their mirror', 'Stand close to the front bumper', 'Walk between two buses'], a: 1, why: 'RoSakhi says (p. 30): if you can see the driver\'s face in their mirror, they can see you too!' }
+        ]
+      },
+      {
+        n: 10, title: 'Good Samaritan Law', pages: '32–33', startPage: 32,
+        focus: 'Your 4 legal rights when helping crash victims (Section 134A), the Rah-Veer ₹25,000 award, and the 3 safe steps for children.',
+        activity: 'Practise the 3-step response: Stay safe & alert an adult → Call 112 → Keep area clear.',
+        questions: [
+          { q: 'What emergency number does the handbook tell everyone to call after a road crash?', opts: ['100', '101', '112', '139'], a: 2, why: 'Page 32 instructs calling 112 for emergency help.' },
+          { q: 'What should a child do FIRST upon seeing a road crash?', opts: ['Run into the middle of the road', 'Stay safe and alert a trusted adult', 'Gather a crowd around the victim', 'Lift the injured person alone'], a: 1, why: 'RoSakhi Says (p. 32): Step 1 is Stay safe and alert a trusted adult.' },
+          { q: 'Under the Good Samaritan Law (Section 134A), which statement is TRUE?', opts: ['You are forced to pay hospital bills', 'Your personal details are voluntary and you have legal protection', 'Police must detain you as a witness', 'You must always move the injured person'], a: 1, why: 'Page 32 lists your 4 rights: voluntary personal details, no forced witness duty, legal protection, and no unnecessary hospital detention.' }
+        ]
+      },
+      {
+        n: 11, title: 'Traffic Signs & Control Signals', pages: '34–36', startPage: 34,
+        focus: 'Mandatory (circular), Cautionary (triangular), and Informatory (rectangular) signs, vehicle/pedestrian signals, and Page 36\'s Spot the Unsafe Acts.',
+        activity: 'Play the Traffic Signs Classifier (Tab 4) and Page 36 Hotspot Challenge (Tab 1)!',
+        questions: [
+          { q: 'What do Cautionary (Warning) triangular signs tell road users?', opts: ['A possible danger is ahead — slow down and be alert', 'Where a petrol pump is located', 'Only parking rules', 'That rules are optional'], a: 0, why: 'Page 34 explains triangular Cautionary signs warn you about hazards like School Ahead or Road Hump.' },
+          { q: 'What does a Flashing Red Light mean at a junction (Page 35)?', opts: ['Speed up to cross', 'Stop completely, then proceed only when safe, giving way to pedestrians and vehicles', 'Pedestrians may ignore crossings', 'Parking is allowed'], a: 1, why: 'Page 35 defines Flashing Red Light as: stop completely and proceed only when safe.' },
+          { q: 'What does a red pedestrian figure signal mean?', opts: ['Cross quickly', 'Walk on the road', 'STOP and wait on the footpath', 'Ignore if no cars are near'], a: 2, why: 'Page 35 states the red pedestrian figure means STOP and wait on the footpath.' }
+        ]
+      },
+      {
+        n: 12, title: 'Road & Lane Markings', pages: '37–38', startPage: 37,
+        focus: 'Broken vs. solid centre lines, edge lines, zebra crossings, stop lines, yellow box junctions, rumble strips, and reflective road studs.',
+        activity: 'Look out for yellow box junctions, rumble strips, and stop lines on your route to school.',
+        questions: [
+          { q: 'What does a solid yellow centre line mean?', opts: ['Do not cross or overtake across it', 'You may always overtake', 'It marks a parking zone', 'Pedestrians should walk on it'], a: 0, why: 'Page 37 states solid yellow centre lines separate opposing traffic — do not cross or overtake.' },
+          { q: 'When may a vehicle enter a Yellow Box Junction (Page 38)?', opts: ['Whenever the driver is in a hurry', 'Only when there is clear space to exit (never stop inside it)', 'To wait for passengers', 'To overtake another car'], a: 1, why: 'Page 38 states: enter the yellow box only if there is clear space to exit, and never stop inside it.' },
+          { q: 'What is the purpose of Rumble Strips before crossings or sharp turns?', opts: ['To reserve bus parking', 'To create vibration and sound that alert drivers to slow down', 'To mark cycling lanes only', 'To allow U-turns'], a: 1, why: 'Page 38 explains transverse rumble strips create vibration and sound to alert drivers.' }
+        ]
+      }
+    ];
+
+    const HOTSPOTS_36 = [
+      { id: 1, x: 30, y: 53, title: 'Driver using a mobile phone', type: 'Unsafe Act (Q1)', why: 'The driver of the silver car is talking on a mobile phone right beside a school gate and crossing children (no visible seatbelt).' },
+      { id: 2, x: 46, y: 49, title: 'Children running across active traffic', type: 'Unsafe Act (Q1)', why: 'Two boys are running through moving traffic—one behind the silver car outside the zebra crossing, and one across the upper crossing.' },
+      { id: 3, x: 41, y: 66, title: 'Cycling on crosswalk without a helmet', type: 'Unsafe Act (Q1)', why: 'A boy on a red bicycle is riding across the zebra crossing without a helmet toward a walking pedestrian instead of dismounting.' },
+      { id: 4, x: 64, y: 51, title: 'Scooter without helmets & child in front', type: 'Unsafe Act (Q1)', why: 'Neither the scooter rider nor the young child seated in front is wearing a helmet—and children should never sit/stand in front (p. 19).' },
+      { id: 5, x: 86, y: 34, title: 'Motorcycles parked under NO PARKING sign', type: 'Ignored Sign (Q2)', why: 'Multiple two-wheelers are parked on the right curb/sidewalk directly beneath the NO PARKING sign and along the yellow curb line.' },
+      { id: 6, x: 21, y: 29, title: 'Hidden School Sign & 60 km/h Limit', type: 'Dangerous Condition (Q2)', why: 'Tree branches partially obscure the SCHOOL AHEAD sign, and 60 km/h is dangerously fast outside a school gate (should be ~20–30 km/h).' },
+      { id: 7, x: 18, y: 41, title: 'Vendor cart crowding the school curb', type: 'Dangerous Condition', why: 'The street cart on the sidewalk crowds students right up against the road edge next to the stopped red car.' },
+      { id: 8, x: 78, y: 55, title: 'Vehicles crowding & blocking zebra crossing', type: 'Ignored Markings (Q2)', why: 'The white truck (facing against left-lane flow) and the angled silver hatchback are crowding pedestrians on the zebra crossings.' }
+    ];
+
+    const Q3_SOLUTIONS = [
+      { t: 'Replace the 60 km/h sign with a 20–30 km/h School Zone limit and trim leaves hiding the School Ahead sign.', ok: true },
+      { t: 'Add speed humps / rumble strips and station a crossing guard during arrival & dismissal hours.', ok: true },
+      { t: 'Enforce No Parking zones, mobile-phone bans, and mandatory helmets for riders & pillions.', ok: true },
+      { t: 'Keep footpaths clear of carts near the gate and teach students to walk (never run) on zebra crossings.', ok: true },
+      { t: 'Remove the zebra crossings so cars do not have to slow down near the school.', ok: false }
+    ];
+
+    const CYCLING_GEARS = [
+      { id: 'helmet', name: 'Helmet', desc: 'Protects your head from serious injury (lowers risk by over 60%).' },
+      { id: 'vest', name: 'High-Visibility Vest', desc: 'Helps drivers spot you from far away, especially in low light.' },
+      { id: 'frontLight', name: 'Front Light', desc: 'Lights up the road ahead and alerts oncoming traffic.' },
+      { id: 'frontRefl', name: 'Front Reflector', desc: 'Reflects headlights back to oncoming drivers.' },
+      { id: 'rearLight', name: 'Rear Light', desc: 'Lets vehicles behind you know you are there, especially at night.' },
+      { id: 'redRefl', name: 'Red Rear Reflector', desc: 'Mounted at the back to warn drivers approaching from behind.' },
+      { id: 'lateralRefl', name: 'Lateral Reflectors', desc: 'Help cars see your bicycle from the side when turning or crossing.' },
+      { id: 'pedalRefl', name: 'Pedal Reflector', desc: 'Moves up and down as you pedal, making your legs visible in motion.' }
+    ];
+
+    const HAND_SIGNALS = [
+      { name: '1. Left Turn', text: 'Stretch your left arm straight out to the left to show you are turning left.' },
+      { name: '2. Right Turn', text: 'Stretch your right arm straight out to the right to show you are turning right.' },
+      { name: '3. Stop', text: 'Bend your right arm upward at the elbow with palm facing forward.' },
+      { name: '4. Slow Down', text: 'Bend your right arm downward with palm facing down so riders behind slow down too.' },
+      { name: '5. Road Hazard', text: 'Point down with your hand toward a pothole or obstacle to warn cyclists behind you.' },
+      { name: '6. Give Way', text: 'Extend your right arm out and wave backward to let someone else pass safely.' }
+    ];
+
+    const SIGN_ITEMS = [
+      { id: 's1', name: 'No Entry', type: 'Mandatory', svg: '<circle cx="36" cy="36" r="30" fill="#fff" stroke="#d1232a" stroke-width="8"/><rect x="18" y="31" width="36" height="10" fill="#d1232a"/>' },
+      { id: 's2', name: 'Speed Limit 30', type: 'Mandatory', svg: '<circle cx="36" cy="36" r="30" fill="#fff" stroke="#d1232a" stroke-width="7"/><text x="36" y="44" text-anchor="middle" font-size="22" font-weight="900" fill="#111">30</text>' },
+      { id: 's3', name: 'School Ahead', type: 'Cautionary', svg: '<polygon points="36,6 68,62 4,62" fill="#fff" stroke="#d1232a" stroke-width="6" stroke-linejoin="round"/><circle cx="31" cy="35" r="4" fill="#111"/><circle cx="42" cy="37" r="3.5" fill="#111"/><path d="M27 52 L31 40 L35 52 M39 52 L42 42 L45 52" stroke="#111" stroke-width="3" stroke-linecap="round"/>' },
+      { id: 's4', name: 'Road Hump', type: 'Cautionary', svg: '<polygon points="36,6 68,62 4,62" fill="#fff" stroke="#d1232a" stroke-width="6" stroke-linejoin="round"/><path d="M18 53 Q36 33 54 53 Z" fill="#111"/>' },
+      { id: 's5', name: 'Hospital', type: 'Informatory', svg: '<rect x="8" y="8" width="56" height="56" rx="8" fill="#1469a7"/><text x="36" y="49" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">H</text>' },
+      { id: 's6', name: 'Parking', type: 'Informatory', svg: '<rect x="8" y="8" width="56" height="56" rx="8" fill="#1469a7"/><text x="36" y="49" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">P</text>' }
+    ];
+
+    const FOUR_ES = [
+      { e: 'Education', desc: 'School road-safety lessons, drills & awareness campaigns' },
+      { e: 'Engineering', desc: 'Safer crossings, speed humps, lighting & vehicle design' },
+      { e: 'Enforcement', desc: 'Checking helmets, seat belts, speed limits & rules fairly' },
+      { e: 'Emergency Care', desc: 'Calling 112 quickly, rapid ambulances & first aid' }
+    ];
+
+    const VIDEOS = [
+      {
+        title: 'IndianOil – Road Safety Film: Be Vigilant',
+        lessons: 'Lessons 1, 2, 5 & 11',
+        url: 'https://www.youtube.com/watch?v=shBw2_fFRiw',
+        embed: 'https://www.youtube-nocookie.com/embed/shBw2_fFRiw',
+        desc: 'Short awareness film highlighting everyday vigilance on Indian roads. Preview with students before classroom screening.'
+      },
+      {
+        title: 'MoRTH India Official – Road Safety Campaigns',
+        lessons: 'Lessons 1, 3 & 10 (Good Samaritan)',
+        url: 'https://www.youtube.com/@MorthIndiaOfficial',
+        desc: 'Official Ministry of Road Transport & Highways channel featuring Sadak Suraksha Jeevan Raksha awareness films and PSAs.'
+      },
+      {
+        title: 'MoRTH Road Safety Education Channel',
+        lessons: 'Lessons 4, 6 & 12',
+        url: 'https://www.youtube.com/@ministryofroadtransporthig2611',
+        desc: 'Official road-safety video library. Teachers can pick age-appropriate clips on pedestrian crossings, helmets, and seat belts.'
+      },
+      {
+        title: 'ARAI & Safety Research Foundation Portals',
+        lessons: 'All 12 Lessons & Bharat NCAP Reference',
+        url: 'https://www.araiindia.com',
+        extraUrl: 'https://www.safetyresearchfoundation.org',
+        desc: 'Explore official crash-testing, automotive safety, and school road-safety outreach initiatives from the handbook publishers.'
+      }
+    ];
+
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+    // Persistent state
+    let completed = new Set();
+    try {
+      completed = new Set(JSON.parse(localStorage.getItem('rosakhiCompleted') || '[]'));
+    } catch {}
+    let spotFound = new Set();
+
+    // 1. Meet RoSakhi Mascot Chips
+    const mascotChipsEl = $('#mascotChips');
+    MASCOT_ITEMS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (idx === 0 ? ' active' : '');
+      btn.textContent = item.label;
+      btn.addEventListener('click', () => {
+        $$('.chip', mascotChipsEl).forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        $('#mascotDetail').textContent = `${item.label}: ${item.text}`;
+      });
+      mascotChipsEl.appendChild(btn);
+    });
+    $('#mascotDetail').textContent = `${MASCOT_ITEMS[0].label}: ${MASCOT_ITEMS[0].text}`;
+
+    // 2. Flipbook Chapter Navigation
+    const chapterBar = $('#chapterBar');
+    function jumpFlipbook(pageNum, labelText, scrollIntoView = false) {
+      const targetUrl = `${FLIPBOOK_BASE}#p=${pageNum}`;
+      const frame = $('#flipbookFrame');
+      frame.src = 'about:blank';
+      requestAnimationFrame(() => { frame.src = targetUrl; });
+      $('#flipExternalLink').href = targetUrl;
+      $('#flipCurrentLabel').textContent = `Viewing: ${labelText || 'Page ' + pageNum}`;
+      $$('.chap-btn', chapterBar).forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.page) === pageNum);
+      });
+      if (scrollIntoView) $('#flipbook').scrollIntoView({ behavior: 'smooth' });
+    }
+    CHAPTERS.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chap-btn' + (idx === 0 ? ' active' : '');
+      btn.dataset.page = ch.page;
+      btn.textContent = ch.label;
+      btn.addEventListener('click', () => jumpFlipbook(ch.page, ch.label, false));
+      chapterBar.appendChild(btn);
+    });
+
+    // 3. Lessons & Progress
+    function updateProgress() {
+      const n = completed.size;
+      $('#completedText').textContent = `${n} of 12 lesson checks completed`;
+      $('#progressFill').style.width = `${(n / 12) * 100}%`;
+      $('#progressbar').setAttribute('aria-valuenow', String(n));
+      updateCertificateStats();
+    }
+
+    function renderLessons() {
+      const grid = $('#lessonGrid');
+      grid.innerHTML = '';
+      LESSONS.forEach((l, i) => {
+        const card = document.createElement('article');
+        card.className = 'lesson';
+        card.innerHTML = `
+          <div class="lesson-top">
+            <div class="lesson-num" aria-hidden="true">${String(l.n).padStart(2, '0')}</div>
+            <div class="pages">PAGES ${l.pages}</div>
+          </div>
+          <h3>${l.title}</h3>
+          <p>${l.focus}</p>
+          <div class="activity-note"><strong>Try this:</strong> ${l.activity}</div>
+          <div class="lesson-actions">
+            <button class="btn small ${completed.has(l.n) ? 'green' : ''}" data-lesson="${i}">
+              ${completed.has(l.n) ? 'Completed ✓ (Retake)' : 'Start 3-Q Check'}
+            </button>
+            <button class="btn small secondary" data-jump="${l.startPage}" data-label="Lesson ${l.n}: ${l.title} (Page ${l.startPage})">
+              Flipbook p.${l.startPage}
+            </button>
+          </div>
+        `;
+        card.querySelector('[data-lesson]').addEventListener('click', () => startLesson(i));
+        const jumpBtn = card.querySelector('[data-jump]');
+        jumpBtn.addEventListener('click', () => jumpFlipbook(Number(jumpBtn.dataset.jump), jumpBtn.dataset.label, true));
+        grid.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    // 4. Quiz Modal + Read Aloud + Focus Trap
+    let quizState = { mode: 'lesson', lessonIndex: 0, questions: [], index: 0, score: 0, chosen: null, checked: false };
+    let lastFocused = null;
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function speakCurrentQuestion() {
+      if (!('speechSynthesis' in window)) return;
+      stopSpeech();
+      const q = quizState.questions[quizState.index];
+      const text = `${q.q}. Options: ${q.opts.map((o, i) => `${String.fromCharCode(65 + i)}: ${o}`).join('. ')}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      $('#quizModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      if ('speechSynthesis' in window) $('#speakBtn').classList.remove('hidden');
+      $('#closeQuiz').focus();
+    }
+
+    function closeModal() {
+      stopSpeech();
+      $('#quizModal').classList.remove('show');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    function startLesson(i) {
+      const l = LESSONS[i];
+      quizState = { mode: 'lesson', lessonIndex: i, questions: l.questions, index: 0, score: 0, chosen: null, checked: false };
+      $('#quizBadge').textContent = `Lesson ${l.n} · Pages ${l.pages}`;
+      $('#quizTitle').textContent = l.title;
+      renderQuestion();
+      openModal();
+    }
+
+    function startFinal() {
+      // Pick one randomized question from each of the 12 lessons
+      const qs = LESSONS.map(l => l.questions[Math.floor(Math.random() * l.questions.length)]);
+      quizState = { mode: 'final', lessonIndex: 0, questions: qs, index: 0, score: 0, chosen: null, checked: false };
+      $('#quizBadge').textContent = 'Final Challenge · 12 Mixed Questions';
+      $('#quizTitle').textContent = 'RoSakhi Road Safety Champion Challenge';
+      renderQuestion();
+      openModal();
+    }
+
+    function renderQuestion() {
+      stopSpeech();
+      const q = quizState.questions[quizState.index];
+      const total = quizState.questions.length;
+      $('#quizBody').innerHTML = `
+        <div class="quiz-top">
+          <strong>Question ${quizState.index + 1} of ${total}</strong>
+          <span>Score: ${quizState.score}</span>
+        </div>
+        <div class="progressbar" style="margin-top:8px"><span style="width:${(quizState.index / total) * 100}%"></span></div>
+        <p class="qtext">${q.q}</p>
+        <div class="options" id="quizOptions">
+          ${q.opts.map((o, j) => `<button type="button" class="opt" data-option="${j}" aria-pressed="false">${String.fromCharCode(65 + j)}. ${o}</button>`).join('')}
+        </div>
+        <div id="answerFeedback" aria-live="polite"></div>
+        <div class="quiz-controls">
+          <button type="button" class="btn" id="checkAnswer" disabled>Check answer</button>
+          <button type="button" class="btn secondary hidden" id="nextQuestion">${quizState.index === total - 1 ? 'See results' : 'Next question'}</button>
+        </div>
+      `;
+      $$('#quizOptions button').forEach(b => {
+        b.addEventListener('click', () => {
+          if (quizState.checked) return;
+          quizState.chosen = Number(b.dataset.option);
+          $$('#quizOptions button').forEach(x => {
+            x.classList.toggle('selected', x === b);
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+          $('#checkAnswer').disabled = false;
+        });
+      });
+      $('#checkAnswer').addEventListener('click', checkAnswer);
+      $('#nextQuestion').addEventListener('click', nextQuestion);
+    }
+
+    function checkAnswer() {
+      if (quizState.chosen === null || quizState.checked) return;
+      quizState.checked = true;
+      const q = quizState.questions[quizState.index];
+      const ok = quizState.chosen === q.a;
+      if (ok) quizState.score++;
+      $$('#quizOptions button').forEach((b, j) => {
+        b.disabled = true;
+        if (j === q.a) b.classList.add('correct');
+        else if (j === quizState.chosen) b.classList.add('wrong');
+      });
+      $('#answerFeedback').innerHTML = `<div class="feedback ${ok ? 'good' : 'bad'}"><strong>${ok ? 'Correct! Well done.' : 'Not quite — learn from RoSakhi:'}</strong><br>${q.why}</div>`;
+      $('#checkAnswer').classList.add('hidden');
+      $('#nextQuestion').classList.remove('hidden');
+      $('#nextQuestion').focus();
+    }
+
+    function nextQuestion() {
+      if (quizState.index < quizState.questions.length - 1) {
+        quizState.index++;
+        quizState.chosen = null;
+        quizState.checked = false;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopSpeech();
+      const total = quizState.questions.length;
+      const pct = Math.round((quizState.score / total) * 100);
+      if (quizState.mode === 'lesson' && quizState.score >= 2) {
+        completed.add(LESSONS[quizState.lessonIndex].n);
+        try { localStorage.setItem('rosakhiCompleted', JSON.stringify([...completed])); } catch {}
+        renderLessons();
+      }
+      const msg = pct >= 80 ? 'Excellent work, Road Safety Champion!' : pct >= 50 ? 'Good effort — keep practising!' : 'Keep exploring the handbook with RoSakhi!';
+      $('#quizBody').innerHTML = `
+        <div style="padding:18px 0">
+          <div class="result-score">${quizState.score}/${total}</div>
+          <p style="font-weight:800;color:var(--navy);font-size:1.18rem;margin:8px 0">${msg}</p>
+          <p style="color:var(--muted)">You scored <strong>${pct}%</strong>. ${quizState.mode === 'lesson' ? 'Scoring at least 2/3 marks this lesson check complete.' : 'Jump to your Certificate below to print your achievement!'}</p>
+          <div class="quiz-controls">
+            <button type="button" class="btn" id="retryQuiz">Try again</button>
+            <button type="button" class="btn secondary" id="doneQuiz">Close</button>
+          </div>
+        </div>
+      `;
+      $('#retryQuiz').addEventListener('click', () => quizState.mode === 'final' ? startFinal() : startLesson(quizState.lessonIndex));
+      $('#doneQuiz').addEventListener('click', closeModal);
+    }
+
+    // Modal focus trap + Escape
+    $('#quizModal').addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') {
+        const focusables = $$('button:not([disabled]), a[href]', $('#quizModal')).filter(el => !el.classList.contains('hidden'));
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // 5. Activities Tabs
+    $$('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        $$('[role="tabpanel"]').forEach(p => p.classList.add('hidden'));
+        $(`#tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    // 6. Tab 1: Page 36 Interactive Hotspot Challenge
+    let showHints = false;
+    function renderSpotActivity() {
+      const stage = $('#hotspotStage');
+      $$('.hotspot-pin', stage).forEach(el => el.remove());
+      const list = $('#spotCards');
+      list.innerHTML = '';
+
+      HOTSPOTS_36.forEach(h => {
+        const found = spotFound.has(h.id);
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = `hotspot-pin ${found ? 'found' : (showHints ? 'hint' : 'unfound-hidden')}`;
+        pin.style.left = `${h.x}%`;
+        pin.style.top = `${h.y}%`;
+        pin.textContent = found ? '✓' : String(h.id);
+        pin.setAttribute('aria-label', found ? `Found: ${h.title}` : `Hint pin ${h.id}`);
+        pin.addEventListener('click', e => { e.stopPropagation(); markSpotFound(h.id); });
+        stage.appendChild(pin);
+
+        const card = document.createElement('div');
+        card.className = 'spot-item' + (found ? ' found' : '');
+        card.innerHTML = found
+          ? `<strong>#${h.id} ${h.title}</strong> <span class="pill" style="margin-left:6px">${h.type}</span><div style="margin-top:4px;color:#1d5b3a">${h.why}</div>`
+          : `<strong>Hazard #${h.id}</strong> — <span style="color:var(--muted)">Click on the picture to discover this hazard</span>`;
+        list.appendChild(card);
+      });
+
+      $('#spotCountText').textContent = `${spotFound.size} of ${HOTSPOTS_36.length} hazards spotted`;
+      $('#spotBadge').textContent = spotFound.size === HOTSPOTS_36.length ? 'All spotted! Great eye!' : 'Keep looking';
+      updateCertificateStats();
+    }
+
+    function markSpotFound(id) {
+      const item = HOTSPOTS_36.find(h => h.id === id);
+      if (!item) return;
+      spotFound.add(id);
+      $('#spotClickMsg').textContent = `Spotted #${item.id}: ${item.title} — ${item.why}`;
+      renderSpotActivity();
+    }
+
+    $('#spotImg').addEventListener('click', e => {
+      const rect = e.target.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      let nearest = null, bestDist = Infinity;
+      HOTSPOTS_36.forEach(h => {
+        const d = Math.hypot(h.x - px, h.y - py);
+        if (d < bestDist) { bestDist = d; nearest = h; }
+      });
+      if (nearest && bestDist <= 10.5) {
+        markSpotFound(nearest.id);
+      } else {
+        $('#spotClickMsg').textContent = 'Look closer at the cars, pedestrians, bikes, and roadside signs — or click "Show Hint Pins".';
+      }
+    });
+
+    $('#toggleHints').addEventListener('click', () => {
+      showHints = !showHints;
+      $('#toggleHints').textContent = showHints ? 'Hide Hint Pins' : 'Show Hint Pins';
+      renderSpotActivity();
+    });
+
+    $('#resetSpot').addEventListener('click', () => {
+      spotFound.clear();
+      $('#spotClickMsg').textContent = 'Reset! Click directly on the picture where you spot an unsafe act or ignored sign.';
+      renderSpotActivity();
+    });
+
+    // Page 36 Q3
+    const q3Grid = $('#q3Grid');
+    Q3_SOLUTIONS.forEach((s, idx) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'check-card';
+      lbl.innerHTML = `<input type="checkbox" value="${idx}"><span>${s.t}</span>`;
+      q3Grid.appendChild(lbl);
+    });
+    $('#checkQ3').addEventListener('click', () => {
+      const picked = $$('#q3Grid input:checked').map(x => Number(x.value));
+      const good = picked.filter(i => Q3_SOLUTIONS[i].ok).length;
+      const bad = picked.filter(i => !Q3_SOLUTIONS[i].ok).length;
+      const fb = $('#q3Feedback');
+      fb.classList.remove('hidden');
+      const allRight = good === 4 && bad === 0;
+      fb.className = `feedback ${allRight ? 'good' : 'info'}`;
+      fb.innerHTML = allRight
+        ? '<strong>Spot on!</strong> Lowering the speed limit, clearing the sign, adding speed humps/crossing guards, enforcing helmets &amp; no-parking, and educating students together make a safe school zone.'
+        : `You picked <strong>${good} of 4</strong> helpful measures (${bad} unhelpful). Remember: never remove zebra crossings near a school!`;
+    });
+
+    // 7. Tab 2: Cycling Gear & Hand Signals
+    let activeGearId = CYCLING_GEARS[0].id;
+    const matchedGears = new Set();
+
+    function renderGearButtons() {
+      const list = $('#gearList');
+      list.innerHTML = '';
+      CYCLING_GEARS.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const isDone = matchedGears.has(g.id);
+        b.className = 'gear-btn' + (isDone ? ' done' : (activeGearId === g.id ? ' active' : ''));
+        b.textContent = isDone ? `✓ ${g.name}` : g.name;
+        b.addEventListener('click', () => {
+          activeGearId = g.id;
+          $('#gearFeedback').className = 'feedback info';
+          $('#gearFeedback').textContent = `Selected "${g.name}". Now click its matching number on the bicycle diagram!`;
+          renderGearButtons();
+        });
+        list.appendChild(b);
+      });
+      $('#gearScore').textContent = `${matchedGears.size}/8`;
+    }
+
+    $$('.cycle-pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        const target = pin.dataset.gear;
+        const g = CYCLING_GEARS.find(x => x.id === target);
+        if (target === activeGearId) {
+          matchedGears.add(target);
+          pin.querySelector('circle').setAttribute('fill', '#1e8252');
+          $('#gearFeedback').className = 'feedback good';
+          $('#gearFeedback').innerHTML = `<strong>Matched ${g.name}!</strong> ${g.desc}`;
+          const nextUnmatched = CYCLING_GEARS.find(x => !matchedGears.has(x.id));
+          if (nextUnmatched) activeGearId = nextUnmatched.id;
+          renderGearButtons();
+        } else {
+          const pickedGear = CYCLING_GEARS.find(x => x.id === activeGearId);
+          $('#gearFeedback').className = 'feedback bad';
+          $('#gearFeedback').textContent = `That marker isn't ${pickedGear ? pickedGear.name : 'that item'} — look closely at where that part goes on the rider or cycle!`;
+        }
+      });
+    });
+
+    const sigChips = $('#signalChips');
+    HAND_SIGNALS.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (idx === 0 ? ' active' : '');
+      b.textContent = s.name;
+      b.addEventListener('click', () => {
+        $$('.chip', sigChips).forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        $('#signalDetail').textContent = s.text;
+      });
+      sigChips.appendChild(b);
+    });
+    $('#signalDetail').textContent = HAND_SIGNALS[0].text;
+
+    // 8. Tab 3: Blind Spots & Crash Physics
+    const BS_INFO = {
+      front: { ok: false, text: '<strong>Zone A — Front Blind Spot (Invisible!):</strong> Standing right in front of a tall truck cab hides you below the driver\'s windshield line.' },
+      sideBlind: { ok: false, text: '<strong>Zone B — Side Blind Spot (Invisible!):</strong> Even with mirrors, the driver cannot see close alongside the doors and trailer.' },
+      rear: { ok: false, text: '<strong>Zone C — Rear Blind Spot (Invisible!):</strong> Directly behind a truck is completely hidden. Never stand or cycle closely behind a large vehicle.' },
+      mirror: { ok: true, text: '<strong>Zone D — Mirror Zone (Visible!):</strong> Here the driver can see you through their side mirror. Remember RoSakhi\'s rule: if you can see the driver\'s face in the mirror, they can see you!' }
+    };
+    $$('.bs-target').forEach(el => {
+      el.addEventListener('click', () => {
+        const info = BS_INFO[el.dataset.bs];
+        const fb = $('#bsFeedback');
+        fb.className = `feedback ${info.ok ? 'good' : 'bad'}`;
+        fb.innerHTML = info.text;
+      });
+    });
+
+    $('#simBeltOn').addEventListener('click', () => {
+      $('#simCar').style.transform = 'translateX(150px)';
+      $('#simPassenger').style.transform = 'translateX(4px)';
+      $('#simFeedback').className = 'feedback good';
+      $('#simFeedback').innerHTML = '<strong>With Seat Belt:</strong> The car stops suddenly and the 3-point seat belt holds you safely in your seat, working with the airbag to reduce fatal injury risk by up to 50%!';
+    });
+    $('#simBeltOff').addEventListener('click', () => {
+      $('#simCar').style.transform = 'translateX(150px)';
+      $('#simPassenger').style.transform = 'translateX(70px)';
+      $('#simFeedback').className = 'feedback bad';
+      $('#simFeedback').innerHTML = '<strong>Without Seat Belt:</strong> Because of <strong>inertia</strong>, your body keeps moving forward at high speed and can strike the steering wheel, windshield, or front seats!';
+    });
+    $('#simReset').addEventListener('click', () => {
+      $('#simCar').style.transform = 'translateX(0)';
+      $('#simPassenger').style.transform = 'translateX(0)';
+      $('#simFeedback').className = 'feedback info';
+      $('#simFeedback').textContent = 'Car reset! Test braking with and without a seat belt.';
+    });
+
+    const AP_ITEMS = [
+      { name: 'ABS (Anti-lock Braking System)', role: 'Active' },
+      { name: 'Airbags', role: 'Passive' },
+      { name: 'Autonomous Emergency Braking (AEB)', role: 'Active' },
+      { name: 'Crumple Zones', role: 'Passive' }
+    ];
+    const apBox = $('#activePassiveBox');
+    AP_ITEMS.forEach(item => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:0.86rem;flex-wrap:wrap';
+      row.innerHTML = `<span><strong>${item.name}</strong></span><div style="display:flex;gap:6px"><button type="button" class="chip" data-ans="Active">Active (Prevents)</button><button type="button" class="chip" data-ans="Passive">Passive (Protects)</button></div>`;
+      row.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const right = b.dataset.ans === item.role;
+          row.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          row.style.background = right ? '#ebf8f0' : '#fff1f1';
+        });
+      });
+      apBox.appendChild(row);
+    });
+
+    // 9. Tab 4: Traffic Signs & 4 Es
+    const signAnswers = new Set();
+    const signsGrid = $('#signsGrid');
+    SIGN_ITEMS.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'sign-card';
+      card.innerHTML = `
+        <svg viewBox="0 0 72 72" aria-hidden="true">${s.svg}</svg>
+        <strong style="color:var(--navy)">${s.name}</strong>
+        <div class="sign-opts">
+          <button type="button" class="chip" data-type="Mandatory">Mandatory</button>
+          <button type="button" class="chip" data-type="Cautionary">Cautionary</button>
+          <button type="button" class="chip" data-type="Informatory">Informatory</button>
+        </div>
+        <div class="notice" style="margin-top:8px" data-msg>Choose category</div>
+      `;
+      card.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const ok = b.dataset.type === s.type;
+          card.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const msgEl = card.querySelector('[data-msg]');
+          if (ok) {
+            signAnswers.add(s.id);
+            card.style.background = '#ebf8f0';
+            msgEl.textContent = `✓ Correct! ${s.name} is ${s.type}.`;
+          } else {
+            card.style.background = '#fff3f3';
+            msgEl.textContent = `Try again — check the shape & colour!`;
+          }
+          $('#signScorePill').textContent = `${signAnswers.size} / ${SIGN_ITEMS.length} classified`;
+        });
+      });
+      signsGrid.appendChild(card);
+    });
+
+    const fourEsGrid = $('#fourEsGrid');
+    FOUR_ES.forEach(item => {
+      const box = document.createElement('div');
+      box.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:0.86rem';
+      box.innerHTML = `<strong style="color:var(--blue)">${item.e}</strong><div style="color:var(--muted);margin-top:3px">${item.desc}</div>`;
+      fourEsGrid.appendChild(box);
+    });
+
+    // 10. Videos
+    const vGrid = $('#videoGrid');
+    VIDEOS.forEach(v => {
+      const card = document.createElement('article');
+      card.className = 'video-card';
+      card.innerHTML = `
+        ${v.embed ? `<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;margin-bottom:8px;background:#e8f0f5"><iframe src="${v.embed}" title="${v.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>` : ''}
+        <span class="pill blue">${v.lessons}</span>
+        <h3>${v.title}</h3>
+        <p>${v.desc}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn small" href="${v.url}" target="_blank" rel="noopener">Open Resource ↗</a>
+          ${v.extraUrl ? `<a class="btn small secondary" href="${v.extraUrl}" target="_blank" rel="noopener">SRF Portal ↗</a>` : ''}
+        </div>
+      `;
+      vGrid.appendChild(card);
+    });
+
+    // 11. Certificate
+    function updateCertificateStats() {
+      $('#certStatsDisplay').textContent = `Completed ${completed.size}/12 lesson checks · Spotted ${spotFound.size}/${HOTSPOTS_36.length} Page-36 hazards`;
+    }
+    $('#certStudentInput').addEventListener('input', e => {
+      $('#certStudentDisplay').textContent = e.target.value.trim() || 'Road Safety Champion';
+    });
+    $('#certSchoolInput').addEventListener('input', e => {
+      $('#certSchoolDisplay').textContent = e.target.value.trim() || 'RoSakhi Student Ambassador';
+    });
+    $('#printCertBtn').addEventListener('click', () => window.print());
+
+    // 12. Pure-JS QR Code Generator (Versions 1-5, Byte Mode, ECC Level L)
+    const QR_SPEC = [
+      null,
+      { size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+      { size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+      { size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
+      { size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
+      { size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] }
+    ];
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    {
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; EXP[i + 255] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    }
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+    function rsEncode(data, ecCount) {
+      let poly = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
+        poly = next;
+      }
+      const res = new Uint8Array(data.length + ecCount);
+      res.set(data);
+      for (let i = 0; i < data.length; i++) {
+        const f = res[i];
+        if (f !== 0) for (let j = 0; j < poly.length; j++) res[i + j] ^= gfMul(poly[j], f);
+      }
+      return res.slice(data.length);
+    }
+    const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+    function encodeQR(text) {
+      const bytes = new TextEncoder().encode(text);
+      let ver = 0;
+      for (let v = 1; v <= 5; v++) { if (bytes.length + 2 <= QR_SPEC[v].dataBytes) { ver = v; break; } }
+      if (!ver) return null;
+      const spec = QR_SPEC[ver];
+      const bits = [];
+      const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      push(0b0100, 4); push(bytes.length, 8);
+      for (const b of bytes) push(b, 8);
+      const maxBits = spec.dataBytes * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      let padT = true;
+      while (bits.length < maxBits) { push(padT ? 0xEC : 0x11, 8); padT = !padT; }
+      const dataCW = new Uint8Array(spec.dataBytes);
+      for (let i = 0; i < spec.dataBytes; i++) {
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j]; dataCW[i] = b;
+      }
+      const ecCW = rsEncode(dataCW, spec.ecBytes);
+      const allBits = [];
+      for (const cw of dataCW) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+      for (const cw of ecCW) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+      if (ver >= 2) for (let i = 0; i < 7; i++) allBits.push(0);
+
+      const N = spec.size;
+      const mat = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+      const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+      const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { mat[r][c] = v; isFunc[r][c] = 1; } };
+      const finder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= N || c < 0 || c >= N) continue;
+          const inO = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setF(r, c, (inO && (onB || inC)) ? 1 : 0);
+        }
+      };
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      if (spec.align.length) {
+        const a = spec.align[1];
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++)
+          setF(a + dr, a + dc, (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0);
+      }
+      for (let i = 8; i < N - 8; i++) { setF(6, i, i % 2 === 0 ? 1 : 0); setF(i, 6, i % 2 === 0 ? 1 : 0); }
+      setF(N - 8, 8, 1);
+      for (let i = 0; i <= 8; i++) { if (!isFunc[8][i]) setF(8, i, 0); if (!isFunc[i][8]) setF(i, 8, 0); }
+      for (let i = N - 8; i < N; i++) { if (!isFunc[8][i]) setF(8, i, 0); if (!isFunc[i][8]) setF(i, 8, 0); }
+
+      let bitIdx = 0, up = true;
+      for (let right = N - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < N; step++) {
+          const r = up ? (N - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) mat[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+          }
+        }
+        up = !up;
+      }
+
+      const masks = [
+        (r, c) => (r + c) % 2 === 0, (r, c) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0, (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+      ];
+      let bestMat = null, bestPen = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const cand = mat.map((row, r) => row.map((v, c) => isFunc[r][c] ? v : (v ^ (masks[m](r, c) ? 1 : 0))));
+        const fmt = FORMAT_L[m];
+        for (let i = 0; i < 6; i++) cand[8][i] = (fmt >> (14 - i)) & 1;
+        cand[8][7] = (fmt >> 8) & 1; cand[8][8] = (fmt >> 7) & 1; cand[7][8] = (fmt >> 6) & 1;
+        for (let i = 0; i < 6; i++) cand[i][8] = (fmt >> i) & 1;
+        for (let i = 0; i < 7; i++) cand[N - 1 - i][8] = (fmt >> i) & 1;
+        for (let i = 0; i < 8; i++) cand[8][N - 8 + i] = (fmt >> (7 + i)) & 1;
+        let pen = 0;
+        for (let r = 0; r < N; r++) {
+          let run = 1;
+          for (let c = 1; c < N; c++) { if (cand[r][c] === cand[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; } else run = 1; }
+        }
+        for (let c = 0; c < N; c++) {
+          let run = 1;
+          for (let r = 1; r < N; r++) { if (cand[r][c] === cand[r - 1][c]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; } else run = 1; }
+        }
+        if (pen < bestPen) { bestPen = pen; bestMat = cand; }
+      }
+      return bestMat;
+    }
+
+    let currentQrSvg = '';
+    function renderQr() {
+      const url = $('#qrUrlInput').value.trim();
+      const preview = $('#qrPreview');
+      if (!url) { $('#qrStatus').textContent = 'Please enter a valid URL.'; return; }
+      const mat = encodeQR(url);
+      if (!mat) {
+        preview.innerHTML = '<p style="color:var(--red);margin:8px">URL is over 106 characters. Shorten the URL or use a short link.</p>';
+        currentQrSvg = '';
+        return;
+      }
+      const N = mat.length, quiet = 4, total = N + quiet * 2;
+      let rects = '';
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (mat[r][c]) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+        }
+      }
+      currentQrSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="190" height="190" role="img" aria-label="QR code for ${url}"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#123d68">${rects}</g></svg>`;
+      preview.innerHTML = currentQrSvg;
+      $('#qrStatus').textContent = `QR code ready for: ${url}`;
+    }
+
+    $('#genQrBtn').addEventListener('click', renderQr);
+    $('#copyShareUrl').addEventListener('click', async () => {
+      const url = $('#qrUrlInput').value.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        $('#qrStatus').textContent = 'Link copied to clipboard!';
+      } catch {
+        $('#qrStatus').textContent = `Copy this link: ${url}`;
+      }
+    });
+    $('#downloadQrSvg').addEventListener('click', () => {
+      if (!currentQrSvg) return;
+      const blob = new Blob([currentQrSvg], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rosakhi-qr-code.svg';
+      a.click();
+    });
+    $('#downloadQrPng').addEventListener('click', () => {
+      if (!currentQrSvg) return;
+      const img = new Image();
+      const svgBlob = new Blob([currentQrSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'rosakhi-qr-code.png';
+        a.click();
+      };
+      img.src = url;
+    });
+
+    // Global wiring
+    $('#finalQuizTop').addEventListener('click', startFinal);
+    $('#closeQuiz').addEventListener('click', closeModal);
+    $('#speakBtn').addEventListener('click', speakCurrentQuestion);
+    $('#quizModal').addEventListener('click', e => { if (e.target === $('#quizModal')) closeModal(); });
+
+    // Initialize
+    renderLessons();
+    renderSpotActivity();
+    renderGearButtons();
+    renderQr();
+  </script>
+</body>
+</html>
