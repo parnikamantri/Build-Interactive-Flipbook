@@ -13,4 +13,4 @@ An interactive companion web experience for the 40-page **RoSakhi – Student Ro
   3. **Pages 24 & 30–31 Truck Blind-Spot Explorer** + **Inertia & Seat-Belt Crash Physics Demo** + Active vs. Passive car safety check.
   4. **Pages 34 & 13 Visual Traffic Signs Classifier** (Mandatory, Cautionary, Informatory) + 4 Es reference.
 - **Curated Road Safety Video Resources** mapped to lessons.
-- **Local Printable Certificate & Offline Shareable QR Code Generator:** 
+- **Local Printable Certificate & Offline Shareable QR Code Generator.**
