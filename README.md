@@ -11,6 +11,6 @@ An interactive companion web experience for the 40-page **RoSakhi – Student Ro
   1. **Page 36 "Spot the Unsafe Acts!" Hotspot Picture Challenge** + Question 3 school-zone safety planner.
   2. **Pages 14–18 Cycling Safety Gear Matcher (8 parts)**, ABCC Pre-Ride Checklist, and 6 Hand Signals.
   3. **Pages 24 & 30–31 Truck Blind-Spot Explorer** + **Inertia & Seat-Belt Crash Physics Demo** + Active vs. Passive car safety check.
-  4. **Pages 34 & 13 Visual Traffic Signs Classifier** (Mandatory, Cautionary, Informatory) + 4 Es reference.
+  4. **Pages 34 & 13 Visual Traffic Signs Classifier** (Mandatory Cautionary, Informatory) + 4 Es reference.
 - **Curated Road Safety Video Resources** mapped to lessons.
 - **Local Printable Certificate & Offline Shareable QR Code Generator.**
