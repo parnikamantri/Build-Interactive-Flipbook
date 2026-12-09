@@ -13,10 +13,4 @@ An interactive companion web experience for the 40-page **RoSakhi – Student Ro
   3. **Pages 24 & 30–31 Truck Blind-Spot Explorer** + **Inertia & Seat-Belt Crash Physics Demo** + Active vs. Passive car safety check.
   4. **Pages 34 & 13 Visual Traffic Signs Classifier** (Mandatory, Cautionary, Informatory) + 4 Es reference.
 - **Curated Road Safety Video Resources** mapped to lessons.
-- **Local Printable Certificate & Offline Shareable QR Code Generator:** Generates scannable SVG/PNG QR codes for any published URL without collecting any student data.
-
-## Quick Start
-
-1. Preview locally by opening `index.html` in a modern browser (or serving the folder with a local HTTP server).
-2. Deploy for free via **GitHub Pages** (`Settings → Pages → Deploy from branch main / (root)`).
-3. Link the published GitHub Pages URL inside your **FlipHTML5 Minisite** (see [README_START_HERE.md](README_START_HERE.md) and [FlipHTML5_Free_Minisite_Copy.txt](FlipHTML5_Free_Minisite_Copy.txt)).
+- **Local Printable Certificate & Offline Shareable QR Code Generator:** 
